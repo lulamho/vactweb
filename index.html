@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V-ACT 2027 · Luyện thi Đánh giá năng lực ĐHQG-HCM | Empire</title>
+  <meta name="description" content="Empire giúp bạn nắm cấu trúc đề ĐHQG-HCM, luyện đề chuẩn 120 câu và xem điểm dự kiến theo IRT ngay sau khi nộp bài.">
+  <meta name="theme-color" content="#62b8ff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..800;1,400..600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Lets CSS hide scroll-reveal elements only when JS can show them again -->
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung</a>
+
+  <!-- ============ Header ============ -->
+  <header class="header" id="header">
+    <a class="brand" href="#top" aria-label="V-ACT by Empire, về đầu trang">
+      <img class="brand__symbol" src="assets/brand/symbol.svg" alt="">
+      <img class="brand__name" src="assets/brand/v-act.svg" alt="">
+      <img class="brand__by" src="assets/brand/by-empire.svg" alt="">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Menu chính">
+      <a class="nav__item is-active" href="#top" aria-current="true">Trang chủ</a>
+      <a class="nav__item" href="#ve-v-act">Về Empire</a>
+      <a class="nav__item" href="#thi-online">Thi Online</a>
+      <a class="nav__item" href="#tin-tuc">Tin Tức</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost header__login" href="#">Đăng nhập</a>
+      <a class="btn btn--filled" href="#tu-van">Đăng ký</a>
+      <button class="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top" data-spy>
+      <div class="hero__scene" aria-hidden="true">
+        <img class="hero__sky" src="assets/hero/sky.svg" alt="">
+        <img class="hero__rays" src="assets/hero/rays.svg" alt="">
+        <img class="hero__cloud hero__cloud--back" src="assets/hero/clouds-back.svg" alt="">
+        <img class="hero__cloud hero__cloud--front" src="assets/hero/clouds-front.svg" alt="">
+        <div class="hero__flight">
+          <img class="hero__path" src="assets/hero/flight-path.svg" alt="" width="190" height="135">
+          <div class="hero__plane"><img class="float" src="assets/hero/paper-plane.svg" alt="" width="121" height="85"></div>
+        </div>
+        <div class="hero__cap"><img class="float float--slow" src="assets/hero/grad-cap.svg" alt="" width="171" height="142"></div>
+      </div>
+
+      <div class="hero__copy">
+        <p class="eyebrow-pill rise" style="--i:0">
+          <span class="eyebrow-pill__dot"><img src="assets/hero/eyebrow-dot.svg" alt="" width="8" height="8"></span>
+          Mở đăng ký thi thử V-ACT 2027
+        </p>
+        <h1 class="hero__title rise" style="--i:1">Chinh phục <em>V-ACT 2027</em>,<br> hiểu đề trước khi vào phòng thi.</h1>
+        <p class="hero__lead rise" style="--i:2">Empire giúp bạn nắm cấu trúc đề ĐHQG-HCM, luyện đề chuẩn 120 câu và xem điểm dự kiến theo IRT ngay sau khi nộp bài.</p>
+        <div class="hero__cta rise" style="--i:3">
+          <a class="btn btn--filled btn--lg" href="#thi-online">Thi thử miễn phí <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost btn--lg" href="#ve-v-act">Tìm hiểu V-ACT</a>
+        </div>
+      </div>
+
+      <div class="preview rise" style="--i:4">
+        <div class="preview__screen">
+          <img src="assets/hero/preview.png" width="2880" height="1800" alt="Giao diện Phòng luyện đề V-ACT của Empire: danh sách 318 đề, bộ lọc và tiến độ làm bài">
+        </div>
+      </div>
+
+      <div class="dock">
+        <p class="dock__label" data-reveal>Kết quả V-ACT được 118 trường đại học, cao đẳng dùng để xét tuyển</p>
+        <ul class="dock__bar" data-reveal>
+          <li><img src="assets/logos/bach-khoa.png" alt="ĐH Bách khoa" width="53" height="54"></li>
+          <li><img src="assets/logos/khtn.png" alt="ĐH Khoa học Tự nhiên" width="60" height="49"></li>
+          <li><img src="assets/logos/khxhnv.png" alt="ĐH Khoa học Xã hội và Nhân văn" width="60" height="41"></li>
+          <li><img src="assets/logos/quoc-te.png" alt="ĐH Quốc tế" width="54" height="54"></li>
+          <li><img src="assets/logos/kinh-te-luat.png" alt="ĐH Kinh tế - Luật" width="54" height="54"></li>
+          <li><img src="assets/logos/da-nang.png" alt="ĐH Đà Nẵng" width="37" height="54"></li>
+          <li><img src="assets/logos/hue.png" alt="ĐH Huế" width="52" height="54"></li>
+          <li><img src="assets/logos/da-lat.png" alt="ĐH Đà Lạt" width="54" height="54"></li>
+          <li class="dock__more"><span aria-label="và 110 trường khác">+110</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Stats ============ -->
+    <section class="stats" aria-label="V-ACT qua các con số">
+      <dl class="container stats__row">
+        <div class="stat" data-reveal style="--i:0"><dd><span data-count="120">120</span> câu</dd><dt>Trắc nghiệm, 3 phần thi</dt></div>
+        <div class="stat" data-reveal style="--i:1"><dd><span data-count="150">150</span> phút</dd><dt>Thời gian làm bài</dt></div>
+        <div class="stat" data-reveal style="--i:2"><dd><span data-count="1200">1.200</span></dd><dt>Điểm tối đa theo IRT</dt></div>
+        <div class="stat" data-reveal style="--i:3"><dd><span data-count="118">118</span> trường</dd><dt>Dùng kết quả xét tuyển 2026</dt></div>
+      </dl>
+    </section>
+
+    <!-- ============ V-ACT là gì ============ -->
+    <section class="section" id="ve-v-act" data-spy>
+      <div class="container about">
+        <div class="about__art" data-reveal="left">
+          <div class="about__scene" role="img" aria-label="Minh họa trường đại học trên trang sách mở">
+            <img class="about__bg" src="assets/about/campus-bg.svg" alt="">
+            <img class="about__plane" src="assets/about/paper-plane.svg" alt="">
+            <img class="about__book" src="assets/about/open-book.svg" alt="">
+            <img class="about__campus" src="assets/about/campus.svg" alt="">
+            <img class="about__garden" src="assets/about/garden.svg" alt="">
+          </div>
+        </div>
+
+        <div class="about__copy">
+          <div class="heading" data-reveal>
+            <span class="tag">Về V-ACT</span>
+            <h2>V-&#8288;ACT là gì?</h2>
+            <p>Kỳ thi Đánh giá năng lực do Đại học Quốc gia TP.HCM tổ chức từ năm 2018, đánh giá năng lực cốt lõi để học đại học thay vì kiến thức thuộc lòng.</p>
+          </div>
+          <ul class="facts">
+            <li class="fact" data-reveal style="--i:1">
+              <span class="fact__icon"><img src="assets/about/icon-admissions.svg" alt="" width="45" height="43.5484"></span>
+              <div><h3>Xét tuyển rộng</h3><p>Kết quả dùng tại 118 trường: 8 trường thành viên ĐHQG-HCM, 99 đại học và 11 cao đẳng.</p></div>
+            </li>
+            <li class="fact" data-reveal style="--i:2">
+              <span class="fact__icon"><img src="assets/about/icon-sessions.svg" alt="" width="43.682" height="45"></span>
+              <div><h3>2 đợt mỗi năm</h3><p>Thi tại 15 tỉnh/thành, khoảng 150.000 thí sinh. Lấy điểm cao nhất để xét tuyển.</p></div>
+            </li>
+            <li class="fact" data-reveal style="--i:3">
+              <span class="fact__icon"><img src="assets/about/icon-fee.svg" alt="" width="45" height="38.2271"></span>
+              <div><h3>Lệ phí 360.000đ/lượt</h3><p>Đăng ký trực tuyến trên cổng thông tin của ĐHQG-HCM.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Cấu trúc đề thi ============ -->
+    <section class="section section--blue-peach" id="cau-truc-de">
+      <div class="stage exam-deco" aria-hidden="true">
+        <img class="exam-deco__lines" src="assets/exam/deco.svg" alt="" width="1440" height="260">
+        <img class="exam-deco__pencil" src="assets/exam/pencil.svg" alt="" width="106.255" height="116">
+        <img class="exam-deco__watch" src="assets/exam/stopwatch.svg" alt="" width="99.3467" height="115">
+      </div>
+
+      <div class="container">
+        <div class="heading heading--center" data-reveal>
+          <span class="tag tag--white">Cấu trúc đề</span>
+          <h2>3 phần thi, 120 câu, 150 phút</h2>
+          <p>Đề thi 100% trắc nghiệm, làm trên giấy. Điểm tối đa từng phần tỉ lệ với số câu, điểm thực tế chấm theo IRT.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card exam-card exam-card--blue" data-reveal style="--i:0">
+            <div class="card__art card__art--120">
+              <img class="card__bg" src="assets/exam/bg-1.svg" alt="">
+              <img class="art art--book" src="assets/exam/open-book.svg" alt="" width="90" height="71.9601">
+              <img class="art art--chat-blue" src="assets/exam/chat-blue.svg" alt="" width="34.966" height="32.0228">
+              <img class="art art--chat-coral" src="assets/exam/chat-coral.svg" alt="" width="34.2524" height="30.7313">
+            </div>
+            <div class="exam-card__body">
+              <div class="exam-card__top"><span class="tag">Phần 1</span><strong>600 điểm</strong></div>
+              <h3>Sử dụng ngôn ngữ</h3>
+              <p>Tiếng Việt 30 câu · Tiếng Anh 30 câu</p>
+              <div class="exam-card__meta"><strong>60 câu</strong><span>Trắc nghiệm</span></div>
+            </div>
+          </article>
+
+          <article class="card exam-card exam-card--violet" data-reveal style="--i:1">
+            <div class="card__art card__art--120">
+              <img class="card__bg" src="assets/exam/bg-2.svg" alt="">
+              <img class="art art--calc" src="assets/exam/calculator.svg" alt="" width="62.9204" height="90">
+              <img class="art art--square" src="assets/exam/set-square.svg" alt="" width="48" height="48">
+            </div>
+            <div class="exam-card__body">
+              <div class="exam-card__top"><span class="tag">Phần 2</span><strong>300 điểm</strong></div>
+              <h3>Toán học</h3>
+              <p>Suy luận, tính toán và giải quyết vấn đề</p>
+              <div class="exam-card__meta"><strong>30 câu</strong><span>Trắc nghiệm</span></div>
+            </div>
+          </article>
+
+          <article class="card exam-card exam-card--yellow" data-reveal style="--i:2">
+            <div class="card__art card__art--120">
+              <img class="card__bg" src="assets/exam/bg-3.svg" alt="">
+              <img class="art art--bulb" src="assets/exam/lightbulb.svg" alt="" width="82.2857" height="90">
+              <img class="art art--flask" src="assets/exam/flask.svg" alt="" width="40.0706" height="55">
+            </div>
+            <div class="exam-card__body">
+              <div class="exam-card__top"><span class="tag">Phần 3</span><strong>300 điểm</strong></div>
+              <h3>Tư duy khoa học</h3>
+              <p>Logic &amp; phân tích số liệu 12 câu · Suy luận khoa học 18 câu</p>
+              <div class="exam-card__meta"><strong>30 câu</strong><span>Trắc nghiệm</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tính điểm IRT ============ -->
+    <section class="section" id="tinh-diem">
+      <div class="container irt">
+        <div class="irt__copy">
+          <div class="heading" data-reveal>
+            <span class="tag">Hệ thống điểm</span>
+            <h2>Điểm V-&#8288;ACT tính theo IRT</h2>
+            <p>IRT (Item Response Theory) không chỉ đếm số câu đúng. Mỗi câu có trọng số riêng, nên hai bạn đúng cùng số câu vẫn có thể khác điểm.</p>
+          </div>
+          <ol class="steps">
+            <li class="step" data-reveal style="--i:1"><span class="step__num" aria-hidden="true">01</span><div><h3>Độ khó</h3><p>Câu khó làm đúng được cộng nhiều hơn câu dễ.</p></div></li>
+            <li class="step" data-reveal style="--i:2"><span class="step__num" aria-hidden="true">02</span><div><h3>Độ phân biệt</h3><p>Câu phân loại tốt thí sinh giỏi và trung bình có trọng số cao hơn.</p></div></li>
+            <li class="step" data-reveal style="--i:3"><span class="step__num" aria-hidden="true">03</span><div><h3>Hạn chế đoán mò</h3><p>Đúng các câu khó nhưng sai câu dễ sẽ bị điều chỉnh điểm.</p></div></li>
+          </ol>
+          <div data-reveal style="--i:4"><a class="btn btn--tinted" href="#hoi-dap">Tìm hiểu cách tính điểm <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+
+        <figure class="chart" data-reveal="right" data-chart>
+          <figcaption>Phổ điểm V-ACT 2026 (minh hoạ)</figcaption>
+          <div class="chart__bars" role="img" aria-label="Biểu đồ phổ điểm minh hoạ từ 0 đến 1.200, đỉnh ở khoảng giữa thang điểm; mức 925 điểm được tô đậm">
+            <span style="--h:24px"></span><span style="--h:48px"></span><span style="--h:92px"></span><span style="--h:150px"></span><span style="--h:200px"></span><span style="--h:180px"></span><span style="--h:130px"></span><span class="is-you" style="--h:80px"></span><span style="--h:40px"></span><span style="--h:16px"></span>
+          </div>
+          <div class="chart__axis" aria-hidden="true"><span>0</span><span>300</span><span>600</span><span>900</span><span>1.200</span></div>
+          <p class="chart__callout">Bạn đạt <span data-count="925">925</span> điểm, cao hơn khoảng <span data-count="85">85</span>% thí sinh.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Thi Online ============ -->
+    <section class="section section--peach-blue" id="thi-online" data-spy>
+      <div class="stage side-deco" aria-hidden="true">
+        <img class="side-deco__lines" src="assets/online/deco.svg" alt="" width="590" height="220">
+        <img class="side-deco__laptop float" src="assets/online/laptop.svg" alt="" width="138" height="112.641">
+      </div>
+
+      <div class="container">
+        <div class="heading-row">
+          <div class="heading heading--720" data-reveal>
+            <span class="tag tag--white">Thi Online</span>
+            <h2>Luyện đề V-&#8288;ACT như thi thật</h2>
+            <p>Phòng thi online của Empire mô phỏng đúng đề ĐHQG-HCM, chấm điểm IRT và chỉ ra phần bạn cần cải thiện.</p>
+          </div>
+          <div data-reveal style="--i:1"><a class="btn btn--filled btn--lg" href="#">Vào phòng thi <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+
+        <div class="grid grid--4">
+          <article class="card feature feature--blue" data-reveal style="--i:0">
+            <div class="card__art card__art--108">
+              <img class="card__bg" src="assets/online/bg-1.svg" alt="">
+              <div class="icon72">
+                <img class="i-clipboard" src="assets/online/clipboard.svg" alt="" width="44.2116" height="65.8951">
+                <img class="i-pencil" src="assets/online/clipboard-pencil.svg" alt="" width="6.75847" height="47.0277">
+              </div>
+            </div>
+            <div class="feature__body"><h3>Đề chuẩn cấu trúc</h3><p>120 câu, 150 phút, đủ 3 phần như đề thật.</p></div>
+          </article>
+          <article class="card feature feature--mint" data-reveal style="--i:1">
+            <div class="card__art card__art--108">
+              <img class="card__bg" src="assets/online/bg-2.svg" alt="">
+              <div class="icon72">
+                <img class="i-bars" src="assets/online/chart-bars.svg" alt="" width="67.206" height="50.0065">
+                <img class="i-arrow" src="assets/online/growth-arrow.svg" alt="" width="63.6778" height="38.1471">
+              </div>
+            </div>
+            <div class="feature__body"><h3>Chấm điểm theo IRT</h3><p>Xem điểm dự kiến trên thang 1.200 ngay sau khi nộp.</p></div>
+          </article>
+          <article class="card feature feature--violet" data-reveal style="--i:2">
+            <div class="card__art card__art--108">
+              <img class="card__bg" src="assets/online/bg-3.svg" alt="">
+              <div class="icon72">
+                <img class="i-bullseye" src="assets/online/bullseye.svg" alt="" width="64.4007" height="67.2987">
+                <img class="i-dart" src="assets/online/dart.svg" alt="" width="37.2236" height="40.1216">
+              </div>
+            </div>
+            <div class="feature__body"><h3>Phân tích điểm yếu</h3><p>Biết rõ dạng câu và chủ đề nào đang mất điểm.</p></div>
+          </article>
+          <article class="card feature feature--yellow" data-reveal style="--i:3">
+            <div class="card__art card__art--108">
+              <img class="card__bg" src="assets/online/bg-4.svg" alt="">
+              <div class="icon72 icon72--trophy">
+                <img class="i-handles" src="assets/online/trophy-handles.svg" alt="" width="71.3271" height="30.2804">
+                <img class="i-base" src="assets/online/trophy-base.svg" alt="" width="35.6636" height="29.271">
+                <img class="i-cup" src="assets/online/trophy-cup.svg" alt="" width="51.1402" height="47.271">
+              </div>
+            </div>
+            <div class="feature__body"><h3>Xếp hạng toàn quốc</h3><p>So sánh với hàng nghìn thí sinh cùng luyện đề.</p></div>
+          </article>
+        </div>
+
+        <div class="exam-banner" data-reveal>
+          <div class="exam-banner__text">
+            <h3>Đề thi thử V-ACT số 12 · Mới cập nhật</h3>
+            <p>120 câu · 150 phút · 2.340 lượt thi tuần này</p>
+          </div>
+          <div class="exam-banner__art" aria-hidden="true">
+            <img class="exam-banner__path" src="assets/online/flight-path.svg" alt="" width="378" height="92">
+            <div class="exam-banner__rocket"><img src="assets/online/rocket.svg" alt="" width="42.7773" height="79"></div>
+          </div>
+          <div class="exam-banner__actions">
+            <a class="btn btn--filled" href="#">Xem đề mẫu</a>
+            <a class="btn btn--ghost" href="#">Thi ngay <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Khóa học ============ -->
+    <section class="section" id="khoa-hoc">
+      <div class="container">
+        <div class="heading-row">
+          <div class="heading heading--640" data-reveal>
+            <span class="tag">Khóa học</span>
+            <h2>Khóa học luyện thi V-&#8288;ACT</h2>
+            <p>Lộ trình 2K9 từ nền tảng đến luyện đề cấp tốc, do đội ngũ Empire biên soạn theo cấu trúc đề ĐHQG-HCM.</p>
+          </div>
+          <div data-reveal style="--i:1">
+            <div class="tabs" role="tablist" aria-label="Loại khóa học">
+              <span class="tabs__pill" aria-hidden="true"></span>
+              <button class="tabs__btn is-active" type="button" role="tab" id="tab-2k9" aria-controls="panel-2k9" aria-selected="true">Lộ trình 2K9</button>
+              <button class="tabs__btn" type="button" role="tab" id="tab-de" aria-controls="panel-de" aria-selected="false" tabindex="-1">Luyện đề</button>
+              <button class="tabs__btn" type="button" role="tab" id="tab-thu" aria-controls="panel-thu" aria-selected="false" tabindex="-1">Thi thử</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-2k9" role="tabpanel" aria-labelledby="tab-2k9">
+          <div class="grid grid--4">
+            <article class="course" data-reveal style="--i:0">
+              <div class="course__thumb"><img src="assets/courses/course-1.png" alt="" width="456" height="300" loading="lazy"></div>
+              <div class="course__body">
+                <div class="course__meta"><span class="tag">V-ACT</span><span class="rating" aria-label="Đánh giá 5.0 trên 5"><i aria-hidden="true">★</i>5.0</span></div>
+                <h3>KHÓA HỌC ĐGNL V-ACT 2K9 - KHÓA 1</h3>
+                <p>Nền tảng 3 phần thi, học từ gốc</p>
+              </div>
+              <a class="btn btn--tinted btn--block" href="#" aria-label="Xem chi tiết Khóa 1">Xem chi tiết <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+            <article class="course" data-reveal style="--i:1">
+              <div class="course__thumb"><img src="assets/courses/course-2.png" alt="" width="456" height="300" loading="lazy"></div>
+              <div class="course__body">
+                <div class="course__meta"><span class="tag">V-ACT</span><span class="rating" aria-label="Đánh giá 5.0 trên 5"><i aria-hidden="true">★</i>5.0</span></div>
+                <h3>KHÓA HỌC ĐGNL V-ACT 2K9 - KHÓA 2</h3>
+                <p>Chuyên đề nâng cao theo từng dạng câu</p>
+              </div>
+              <a class="btn btn--tinted btn--block" href="#" aria-label="Xem chi tiết Khóa 2">Xem chi tiết <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+            <article class="course" data-reveal style="--i:2">
+              <div class="course__thumb"><img src="assets/courses/course-3.png" alt="" width="456" height="300" loading="lazy"></div>
+              <div class="course__body">
+                <div class="course__meta"><span class="tag">V-ACT</span><span class="rating" aria-label="Đánh giá 5.0 trên 5"><i aria-hidden="true">★</i>5.0</span></div>
+                <h3>KHÓA HỌC ĐGNL V-ACT 2K9 - KHÓA 3</h3>
+                <p>Tổng ôn và chiến thuật làm bài</p>
+              </div>
+              <a class="btn btn--tinted btn--block" href="#" aria-label="Xem chi tiết Khóa 3">Xem chi tiết <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+            <article class="course" data-reveal style="--i:3">
+              <div class="course__thumb"><img src="assets/courses/course-4.png" alt="" width="456" height="300" loading="lazy"></div>
+              <div class="course__body">
+                <div class="course__meta"><span class="tag">V-ACT</span><span class="rating" aria-label="Đánh giá 5.0 trên 5"><i aria-hidden="true">★</i>5.0</span></div>
+                <h3>KHÓA HỌC ĐGNL V-ACT 2K9 - KHÓA CẤP TỐC</h3>
+                <p>Ôn nhanh trước kỳ thi</p>
+              </div>
+              <a class="btn btn--tinted btn--block" href="#" aria-label="Xem chi tiết Khóa cấp tốc">Xem chi tiết <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+
+        <!-- TODO: the design only covers the first tab. Replace these two panels with real courses. -->
+        <div class="tab-panel" id="panel-de" role="tabpanel" aria-labelledby="tab-de" hidden>
+          <p class="tab-empty">Danh sách khóa Luyện đề đang được cập nhật.</p>
+        </div>
+        <div class="tab-panel" id="panel-thu" role="tabpanel" aria-labelledby="tab-thu" hidden>
+          <p class="tab-empty">Danh sách khóa Thi thử đang được cập nhật.</p>
+        </div>
+
+        <div class="more" data-reveal><a class="btn btn--tinted btn--lg" href="#">Xem tất cả 10 khóa học <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============ Lịch thi ============ -->
+    <section class="section section--blue-peach" id="lich-thi">
+      <div class="stage side-deco" aria-hidden="true">
+        <img class="side-deco__lines" src="assets/schedule/deco.svg" alt="" width="590" height="220">
+        <img class="side-deco__bell" src="assets/schedule/bell.svg" alt="" width="99.7338" height="118">
+      </div>
+
+      <div class="container">
+        <div class="heading-row">
+          <div class="heading heading--720" data-reveal>
+            <span class="tag tag--white">Lịch thi</span>
+            <h2>Lịch thi V-&#8288;ACT 2027 (dự kiến)</h2>
+            <p>Hai đợt thi trong năm. Các mốc dưới đây là dự kiến, Empire sẽ cập nhật khi ĐHQG-HCM công bố chính thức.</p>
+          </div>
+          <div data-reveal style="--i:1"><a class="btn btn--tinted" href="#">Xem chi tiết <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card round round--current" data-reveal style="--i:0">
+            <div class="card__art card__art--112">
+              <img class="card__bg" src="assets/schedule/bg-1.svg" alt="">
+              <div class="cal cal--1" aria-hidden="true">
+                <img src="assets/schedule/cal1-body.svg" alt="" style="left:0;top:23.76px">
+                <img src="assets/schedule/cal1-top.svg" alt="" style="left:0;top:21px">
+                <img src="assets/schedule/cal1-shine.svg" alt="" style="left:0;top:21px">
+                <img src="assets/schedule/cal1-page-shadow.svg" alt="" style="left:0;top:41.69px">
+                <img src="assets/schedule/cal1-page.svg" alt="" style="left:0;top:41.69px">
+                <img src="assets/schedule/cal1-ring.svg" alt="" style="left:15.49px;top:14.8px">
+                <img src="assets/schedule/cal1-ring-shine.svg" alt="" style="left:18.87px;top:14.8px">
+                <img src="assets/schedule/cal1-ring.svg" alt="" style="left:63.76px;top:14.8px">
+                <img src="assets/schedule/cal1-ring-shine.svg" alt="" style="left:67.18px;top:14.8px">
+                <b>28</b>
+              </div>
+            </div>
+            <div class="round__body">
+              <p class="round__label">Đợt 1 · Sắp diễn ra</p>
+              <h3><time datetime="2027-03-28">Chủ nhật, 28/03/2027</time></h3>
+              <p>Đăng ký: 22/01 – 12/02/2027<br>Có kết quả: 10/04/2027</p>
+            </div>
+          </article>
+
+          <article class="card round" data-reveal style="--i:1">
+            <div class="card__art card__art--112 round__art--violet">
+              <img class="card__bg" src="assets/schedule/bg-2.svg" alt="">
+              <div class="cal cal--2" aria-hidden="true">
+                <img src="assets/schedule/cal2-body.svg" alt="" style="left:0;top:23.76px">
+                <img src="assets/schedule/cal2-top.svg" alt="" style="left:0;top:21px">
+                <img src="assets/schedule/cal2-shine.svg" alt="" style="left:0;top:21px">
+                <img src="assets/schedule/cal2-page-shadow.svg" alt="" style="left:0;top:41.69px">
+                <img src="assets/schedule/cal2-page.svg" alt="" style="left:0;top:41.69px">
+                <img src="assets/schedule/cal2-ring.svg" alt="" style="left:14.8px;top:14.8px">
+                <img src="assets/schedule/cal2-ring-shine.svg" alt="" style="left:18.03px;top:14.8px">
+                <img src="assets/schedule/cal2-ring.svg" alt="" style="left:61px;top:14.8px">
+                <img src="assets/schedule/cal2-ring-shine.svg" alt="" style="left:64.23px;top:14.8px">
+                <b>23</b>
+              </div>
+            </div>
+            <div class="round__body">
+              <p class="round__label">Đợt 2</p>
+              <h3><time datetime="2027-05-23">Chủ nhật, 23/05/2027</time></h3>
+              <p>Đăng ký: 12/04 – 22/04/2027<br>Có kết quả: 05/06/2027</p>
+            </div>
+          </article>
+
+          <article class="card round" data-reveal style="--i:2">
+            <div class="card__art card__art--112 round__art--yellow">
+              <img class="card__bg" src="assets/schedule/bg-3.svg" alt="">
+              <img class="art art--ticket" src="assets/schedule/ticket.svg" alt="" width="106" height="72.2301">
+            </div>
+            <div class="round__body round__body--info">
+              <h3 class="round__label">Thông tin dự thi</h3>
+              <dl>
+                <div><dt>Lệ phí</dt><dd>360.000đ / lượt</dd></div>
+                <div><dt>Địa điểm</dt><dd>15 tỉnh / thành phố</dd></div>
+                <div><dt>Hình thức</dt><dd>Trắc nghiệm trên giấy</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tin tức ============ -->
+    <section class="section" id="tin-tuc" data-spy>
+      <div class="container">
+        <div class="heading-row">
+          <div class="heading heading--720" data-reveal>
+            <span class="tag">Tin tức</span>
+            <h2>Tin tức V-&#8288;ACT mới nhất</h2>
+          </div>
+          <div data-reveal style="--i:1"><a class="btn btn--tinted btn--lg" href="#">Xem tất cả <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="news" data-reveal style="--i:0">
+            <div class="news__thumb"><img src="assets/news/news-sheet.png" alt="" loading="lazy" style="left:-103.06%;top:-10.39%"></div>
+            <div class="news__meta"><span class="tag">Lịch thi</span><time datetime="2026-11-27">27/11/2026</time></div>
+            <h3><a href="#">Kỳ thi V-ACT 2027: Lịch thi, cấu trúc đề &amp; cách tính điểm</a></h3>
+            <p>Tổng hợp mốc đăng ký, lệ phí và cấu trúc 120 câu trong 150 phút.</p>
+          </article>
+          <article class="news" data-reveal style="--i:1">
+            <div class="news__thumb"><img src="assets/news/news-sheet.png" alt="" loading="lazy" style="left:-.82%;top:-130.43%"></div>
+            <div class="news__meta"><span class="tag">Điểm thi</span><time datetime="2026-11-20">20/11/2026</time></div>
+            <h3><a href="#">Phổ điểm V-ACT 2026: bao nhiêu điểm thì đỗ trường top?</a></h3>
+            <p>Phân tích phổ điểm hai đợt thi 2026 và điểm chuẩn các trường thành viên.</p>
+          </article>
+          <article class="news" data-reveal style="--i:2">
+            <div class="news__thumb"><img src="assets/news/news-sheet.png" alt="" loading="lazy" style="left:-103.06%;top:-130.43%"></div>
+            <div class="news__meta"><span class="tag">Kinh nghiệm</span><time datetime="2026-11-12">12/11/2026</time></div>
+            <h3><a href="#">Lộ trình 6 tháng ôn V-ACT từ 700 lên 900+ điểm</a></h3>
+            <p>Chia giai đoạn ôn tập, số đề cần luyện và cách phân bổ thời gian.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Đăng ký tư vấn ============ -->
+    <section class="section section--peach-blue consult" id="tu-van">
+      <div class="waves" aria-hidden="true">
+        <img class="waves__back" src="assets/consult/wave-back.svg" alt="">
+        <img class="waves__front" src="assets/consult/wave-front.svg" alt="">
+        <img class="twinkle" src="assets/consult/wave-star-1.svg" alt="" width="24" height="24" style="left:5.49%;top:67px">
+        <img class="twinkle" src="assets/consult/wave-star-2.svg" alt="" width="19" height="19" style="left:32.26%;top:102.5px;--d:.6s">
+        <img class="twinkle" src="assets/consult/wave-star-3.svg" alt="" width="22" height="22" style="left:94.93%;top:40px;--d:1.2s">
+        <img class="twinkle" src="assets/consult/wave-star-4.svg" alt="" width="10" height="10" style="left:48.96%;top:80px;--d:1.8s">
+      </div>
+
+      <div class="container consult__row">
+        <div class="consult__copy">
+          <div class="heading" data-reveal>
+            <span class="tag tag--white">Tư vấn 1:1</span>
+            <h2>Chưa biết bắt đầu ôn V-&#8288;ACT từ đâu?</h2>
+            <p>Để lại thông tin, chuyên viên Empire gọi lại trong 15 phút để xếp lộ trình theo năm học và mục tiêu điểm của bạn.</p>
+          </div>
+          <ul class="benefits">
+            <li class="benefit" data-reveal="left" style="--i:1">
+              <span class="benefit__icon" style="--bg:#e7f5ff">
+                <img src="assets/consult/bullseye.svg" alt="" width="39.356" height="41.127" style="left:8.99px;top:10.87px">
+                <img src="assets/consult/dart.svg" alt="" width="22.7478" height="24.5188" style="left:28.27px;top:8px">
+              </span>
+              <div><h3>Đánh giá đầu vào miễn phí</h3><p>Làm bài test ngắn để biết bạn đang ở mức điểm nào.</p></div>
+              <img class="benefit__link" src="assets/consult/connector.svg" alt="" width="12" height="28">
+            </li>
+            <li class="benefit" data-reveal="left" style="--i:2">
+              <span class="benefit__icon" style="--bg:#e1faef">
+                <img src="assets/consult/road-map.svg" alt="" width="44" height="40.4324" style="left:8px;top:9.78px">
+              </span>
+              <div><h3>Lộ trình cá nhân</h3><p>Chọn khóa phù hợp với 2K9, 2K8 hay ôn cấp tốc.</p></div>
+              <img class="benefit__link" src="assets/consult/connector.svg" alt="" width="12" height="28">
+            </li>
+            <li class="benefit" data-reveal="left" style="--i:3">
+              <span class="benefit__icon" style="--bg:#fff3d6">
+                <img src="assets/consult/gift.svg" alt="" width="34.7283" height="39.5519" style="left:12.64px;top:10.22px;rotate:-8deg">
+              </span>
+              <div><h3>Tặng đề thi thử</h3><p>Nhận ngay đề rèn luyện V-ACT bản mới nhất.</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="consult__deco" aria-hidden="true">
+          <img class="consult__lines" src="assets/consult/link-lines.svg" alt="" width="244" height="440">
+          <div class="consult__headset float">
+            <img src="assets/consult/headset.svg" alt="" width="132" height="122.696" style="left:0;top:4.65px">
+            <img class="chat chat--blue" src="assets/consult/chat-blue.svg" alt="" width="39.9612" height="36.5976" style="left:54.04px;top:59.77px">
+            <img class="chat chat--coral" src="assets/consult/chat-coral.svg" alt="" width="39.1456" height="35.121" style="left:38px;top:45.63px">
+          </div>
+          <img class="consult__star twinkle" src="assets/consult/star.svg" alt="" width="20" height="20">
+        </div>
+
+        <form class="form" id="consult-form" novalidate data-reveal="right">
+          <div class="form__head">
+            <img class="form__deco" src="assets/consult/form-deco.svg" alt="" width="160" height="160">
+            <h3>ĐĂNG KÝ TƯ VẤN MIỄN PHÍ</h3>
+            <span class="form__badge">Gọi lại trong 15 phút</span>
+            <p>Nhận lộ trình V-ACT phù hợp với bạn</p>
+          </div>
+          <div class="form__fields">
+            <div class="field">
+              <label for="f-name">Họ và tên *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nguyễn Minh Anh" required aria-describedby="f-name-err">
+              <small class="field__err" id="f-name-err"></small>
+            </div>
+            <div class="field">
+              <label for="f-year">Năm sinh</label>
+              <input id="f-year" name="birthYear" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="VD: 2009" aria-describedby="f-year-err">
+              <small class="field__err" id="f-year-err"></small>
+            </div>
+            <div class="field">
+              <label for="f-phone">Số điện thoại *</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="0912 345 678" required aria-describedby="f-phone-err">
+              <small class="field__err" id="f-phone-err"></small>
+            </div>
+          </div>
+          <button class="btn btn--filled btn--lg btn--block" type="submit">Gửi thông tin <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form__privacy"><span aria-hidden="true">🔒</span> <em>Thông tin được bảo mật, không spam</em></p>
+          <p class="form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="hoi-dap">
+      <div class="container">
+        <div class="heading heading--center" data-reveal>
+          <span class="tag">Hỏi đáp</span>
+          <h2>Câu hỏi thường gặp</h2>
+        </div>
+
+        <div class="faq">
+          <div class="faq__item is-open" data-reveal style="--i:0">
+            <h3><button type="button" aria-expanded="true" aria-controls="faq-1">Điểm V-ACT được tính theo IRT như thế nào?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-1"><div><p>IRT chấm điểm dựa trên độ khó và độ phân biệt của từng câu, không chỉ số câu đúng. Hai bạn cùng đúng 80 câu có thể khác điểm nếu làm đúng các câu khó khác nhau.</p></div></div>
+          </div>
+          <!-- TODO: the design has no answers for the next 4 questions. These are drafts, please review. -->
+          <div class="faq__item" data-reveal style="--i:1">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-2">Bao nhiêu điểm V-ACT thì đỗ đại học?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-2"><div><p>Không có một mức điểm chung. Điểm chuẩn khác nhau theo từng trường, từng ngành và thay đổi mỗi năm, nên bạn hãy đối chiếu với điểm chuẩn gần nhất của ngành mình chọn.</p></div></div>
+          </div>
+          <div class="faq__item" data-reveal style="--i:2">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-3">Thi V-ACT mấy lần một năm? Lấy điểm lần nào?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-3"><div><p>Kỳ thi có 2 đợt mỗi năm. Nếu dự thi cả hai đợt, bạn dùng điểm cao nhất để xét tuyển.</p></div></div>
+          </div>
+          <div class="faq__item" data-reveal style="--i:3">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-4">Thi thử online trên Empire có mất phí không?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-4"><div><p>Bạn có thể làm đề thi thử miễn phí trên Empire để biết mình đang ở mức điểm nào.</p></div></div>
+          </div>
+          <div class="faq__item" data-reveal style="--i:4">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-5">Kết quả V-ACT dùng được trong bao lâu?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-5"><div><p>Thời hạn sử dụng kết quả tùy theo quy định tuyển sinh của từng trường. Bạn nên kiểm tra thông báo tuyển sinh của trường mình đăng ký.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <div class="cta__text">
+            <h2>Sẵn sàng cho V-&#8288;ACT 2027?</h2>
+            <p>Làm một đề thi thử miễn phí để biết bạn đang ở mức điểm nào.</p>
+          </div>
+          <div class="cta__art" aria-hidden="true">
+            <img class="cta__trail" src="assets/cta/contrail.svg" alt="" width="80.0002" height="40.8275">
+            <img class="cta__plane" src="assets/cta/airplane.svg" alt="" width="61" height="53">
+            <img class="twinkle" src="assets/cta/sparkle-left.svg" alt="" width="16" height="18" style="left:68px;top:40px">
+            <img class="twinkle" src="assets/cta/sparkle-right.svg" alt="" width="14" height="14" style="left:151px;top:92px;--d:.9s">
+          </div>
+          <div class="cta__actions">
+            <a class="btn btn--ghost btn--lg" href="#thi-online">Thi thử miễn phí <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--filled btn--lg" href="#lich-thi">Xem lịch thi 2027</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <a class="brand" href="#top" aria-label="V-ACT by Empire, về đầu trang">
+            <img class="brand__symbol" src="assets/brand/symbol-dark.svg" alt="">
+            <img class="brand__name" src="assets/brand/v-act-dark.svg" alt="">
+            <img class="brand__by" src="assets/brand/by-empire-dark.svg" alt="">
+          </a>
+          <p>Hệ thống luyện thi Đánh giá năng lực ĐHQG-HCM (V-ACT) của Empire Team.</p>
+        </div>
+        <nav aria-labelledby="ft-1"><h3 id="ft-1">Về V-ACT</h3><a href="#ve-v-act">V-ACT là gì?</a><a href="#cau-truc-de">Cấu trúc đề thi</a><a href="#tinh-diem">Cách tính điểm IRT</a><a href="#lich-thi">Lịch thi 2027</a></nav>
+        <nav aria-labelledby="ft-2"><h3 id="ft-2">Thi Online</h3><a href="#thi-online">Thi thử miễn phí</a><a href="#">Phòng luyện đề</a><a href="#">Bảng xếp hạng</a><a href="#khoa-hoc">Khoá học</a></nav>
+        <nav aria-labelledby="ft-3"><h3 id="ft-3">Hỗ trợ</h3><a href="#hoi-dap">Câu hỏi thường gặp</a><a href="#">Hướng dẫn đăng ký</a><a href="#">Chính sách bảo mật</a><a href="#">Điều khoản sử dụng</a></nav>
+        <nav aria-labelledby="ft-4"><h3 id="ft-4">Liên hệ</h3><a href="#">Zalo: Empire Team</a><a href="#">Facebook: Empire Team</a></nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Empire Team. All rights reserved.</p>
+        <p>Kết quả thi chính thức do ĐHQG-HCM công bố.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

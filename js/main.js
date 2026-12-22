@@ -1,0 +1,203 @@
+(() => {
+  'use strict';
+
+  /**
+   * Where the consultation form is sent (POST, JSON: name, birthYear, phone).
+   * While this is empty nothing leaves the browser and the form says so.
+   */
+  const FORM_ENDPOINT = '';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Links without a page yet: don't jump to the top ---------- */
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href="#"]')) e.preventDefault();
+  });
+
+  /* ---------- Header: background on scroll, mobile menu ---------- */
+  const header = $('#header');
+  const nav = $('#nav');
+  const burger = $('.burger');
+
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const setMenu = (open) => {
+    nav.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+  };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); }
+  });
+
+  /* ---------- Highlight the menu item of the section on screen ---------- */
+  const navItems = $$('.nav__item');
+  const spied = $$('[data-spy]');
+  let currentId = 'top';
+
+  const updateNav = () => {
+    // The last tracked section whose top has passed the middle of the screen
+    const passed = spied.filter((el) => el.getBoundingClientRect().top <= innerHeight / 2);
+    const { id } = passed.pop() ?? spied[0];
+    if (id === currentId) return;
+    currentId = id;
+    navItems.forEach((item) => {
+      const active = item.hash === `#${id}`;
+      item.classList.toggle('is-active', active);
+      if (active) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* ---------- Count-up numbers ---------- */
+  const format = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+
+  const countUp = (el, duration = 1400) => {
+    const end = Number(el.dataset.count);
+    // Hold the final width so the text next to the number doesn't shift
+    el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+    const start = performance.now();
+    const frame = (now) => {
+      const t = Math.min((now - start) / duration, 1);
+      el.textContent = format(end * (1 - (1 - t) ** 3));
+      if (t < 1) requestAnimationFrame(frame);
+      else el.style.minWidth = '';
+    };
+    requestAnimationFrame(frame);
+  };
+
+  /* ---------- Scroll reveal ---------- */
+  $$('.chart__bars span').forEach((bar, i) => bar.style.setProperty('--n', i));
+
+  const reveal = new IntersectionObserver((entries) => {
+    entries.filter((en) => en.isIntersecting).forEach(({ target }) => {
+      reveal.unobserve(target);
+      target.classList.add('is-in');
+      if (!reduceMotion) $$('[data-count]', target).forEach((el) => countUp(el));
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  $$('[data-reveal]').forEach((el) => reveal.observe(el));
+
+  /* ---------- Course tabs ---------- */
+  const tabs = $('.tabs');
+  const tabBtns = $$('.tabs__btn', tabs);
+
+  const movePill = () => {
+    const active = $('.tabs__btn.is-active', tabs);
+    tabs.style.setProperty('--x', `${active.offsetLeft}px`);
+    tabs.style.setProperty('--w', `${active.offsetWidth}px`);
+  };
+  const selectTab = (btn) => {
+    tabBtns.forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    movePill();
+  };
+  tabBtns.forEach((btn) => btn.addEventListener('click', () => selectTab(btn)));
+  tabs.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const next = tabBtns[(tabBtns.indexOf(document.activeElement) + step + tabBtns.length) % tabBtns.length];
+    next.focus();
+    selectTab(next);
+  });
+  movePill();
+  document.fonts?.ready.then(() => {
+    movePill();
+    requestAnimationFrame(() => tabs.classList.add('is-ready'));
+  });
+  addEventListener('resize', movePill);
+
+  /* ---------- FAQ accordion (one open at a time) ---------- */
+  const faqItems = $$('.faq__item');
+  const setFaq = (item, open) => {
+    item.classList.toggle('is-open', open);
+    $('button', item).setAttribute('aria-expanded', open);
+  };
+  faqItems.forEach((item) => {
+    $('button', item).addEventListener('click', () => {
+      const open = !item.classList.contains('is-open');
+      faqItems.forEach((other) => setFaq(other, other === item && open));
+    });
+  });
+
+  /* ---------- Consultation form ---------- */
+  const form = $('#consult-form');
+  const status = $('.form__status', form);
+  const submit = $('button[type="submit"]', form);
+
+  const rules = {
+    name: (v) => (v.length < 2 ? 'Vui lòng nhập họ và tên.' : ''),
+    birthYear: (v) => (v && !/^(19[5-9]\d|20[01]\d)$/.test(v) ? 'Năm sinh chưa đúng, ví dụ: 2009.' : ''),
+    phone: (v) => (/^(0|\+?84)\d{9}$/.test(v.replace(/[\s.-]/g, '')) ? '' : 'Số điện thoại gồm 10 số, ví dụ: 0912 345 678.'),
+  };
+
+  const validate = (input) => {
+    const message = rules[input.name](input.value.trim());
+    const field = input.closest('.field');
+    field.classList.toggle('is-invalid', Boolean(message));
+    input.setAttribute('aria-invalid', Boolean(message));
+    $('.field__err', field).textContent = message;
+    return !message;
+  };
+
+  const showStatus = (message, isError = false) => {
+    status.textContent = message;
+    status.classList.toggle('is-error', isError);
+    status.hidden = false;
+  };
+
+  const inputs = $$('input', form);
+  inputs.forEach((input) => {
+    input.addEventListener('blur', () => { if (input.value) validate(input); });
+    input.addEventListener('input', () => {
+      if (input.closest('.field').classList.contains('is-invalid')) validate(input);
+    });
+    input.addEventListener('animationend', () => input.closest('.field').classList.remove('is-shaking'));
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.hidden = true;
+    const invalid = inputs.filter((input) => !validate(input));
+    if (invalid.length) {
+      invalid.forEach((input) => input.closest('.field').classList.add('is-shaking'));
+      invalid[0].focus();
+      return;
+    }
+
+    if (!FORM_ENDPOINT) {
+      showStatus('Bản demo: form chưa kết nối máy chủ nên thông tin chưa được gửi đi.');
+      return;
+    }
+
+    submit.disabled = true;
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      showStatus('Đã nhận thông tin! Chuyên viên Empire sẽ gọi lại cho bạn trong 15 phút.');
+    } catch {
+      showStatus('Chưa gửi được thông tin. Bạn vui lòng thử lại sau ít phút.', true);
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
