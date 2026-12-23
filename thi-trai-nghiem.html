@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thi trải nghiệm VACT online | Empire</title>
+  <meta name="description" content="19 đề VACT mở miễn phí trên Empire: làm bài bất cứ lúc nào, xem điểm và lời giải từng câu ngay khi nộp bài.">
+  <meta name="theme-color" content="#62b8ff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,400..600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/thi-online.css">
+  <!-- Lets CSS hide scroll-reveal elements only when JS can show them again -->
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung</a>
+
+  <!-- ============ Header ============ -->
+  <header class="header" id="header">
+    <a class="brand" href="index.html" aria-label="VACT by Empire, về trang chủ">
+      <img class="brand__symbol" src="assets/brand/symbol.svg" alt="">
+      <img class="brand__name" src="assets/brand/vact.svg" alt="">
+      <img class="brand__by" src="assets/brand/by-empire.svg" alt="">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Menu chính">
+      <a class="nav__item" href="index.html">Trang chủ</a>
+      <!-- Về Empire and Tin Tức get their own pages: put each page's address in href -->
+      <a class="nav__item" href="#">Về Empire</a>
+      <a class="nav__item is-active" href="thi-thu-tap-trung.html" aria-current="true">Thi Online</a>
+      <a class="nav__item" href="#">Tin Tức</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost header__login" href="#">Đăng nhập</a>
+      <a class="btn btn--filled" href="index.html#tu-van">Đăng ký</a>
+      <button class="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ Chọn chế độ thi ============ -->
+    <section class="online-hero" id="top">
+      <div class="online-hero__scene" aria-hidden="true">
+        <img class="online-hero__sky" src="assets/hero/sky.svg" alt="">
+        <img class="online-hero__rays" src="assets/hero/rays.svg" alt="">
+        <img class="online-hero__cloud online-hero__cloud--back" src="assets/hero/clouds-back.svg" alt="">
+        <img class="online-hero__cloud online-hero__cloud--front" src="assets/hero/clouds-front.svg" alt="">
+      </div>
+      <div class="stage exam-deco" aria-hidden="true">
+        <img class="exam-deco__lines" src="assets/exam/deco.svg" alt="" width="1440" height="260">
+        <img class="exam-deco__pencil" src="assets/exam/pencil.svg" alt="" width="106.255" height="116">
+        <img class="exam-deco__watch" src="assets/exam/stopwatch.svg" alt="" width="99.3467" height="115">
+      </div>
+
+      <div class="container">
+        <div class="online-hero__title">
+          <p class="eyebrow-pill eyebrow-pill--slim rise" style="--i:0"><span class="eyebrow-pill__dot" aria-hidden="true"></span>Miễn phí 100%&nbsp;&nbsp; · &nbsp;&nbsp;Không cần tạo tài khoản</p>
+          <h1 class="rise" style="--i:1">Thi thử <em>VACT</em> online</h1>
+          <p class="rise" style="--i:2">Bạn muốn biết điểm ngay hay thi cùng giờ với cả nước?</p>
+        </div>
+
+        <nav class="modes rise" style="--i:3" aria-label="Chế độ thi">
+          <a class="mode is-current" aria-current="page" href="thi-trai-nghiem.html">
+            <span class="mode__art mode__art--rocket" aria-hidden="true">
+              <span class="mode__rocket"><img src="assets/thi/rocket.svg" alt="" width="44.4019" height="82"></span>
+            </span>
+            <span class="mode__text">
+              <span class="tag tag--mint">Có điểm ngay</span>
+              <strong>Thi trải nghiệm</strong>
+              <span class="mode__desc">Làm bài bất cứ lúc nào. Xem điểm và lời giải từng câu ngay khi nộp bài.</span>
+            </span>
+            <span class="mode__check" aria-hidden="true"><img src="assets/thi/check.svg" alt="" width="16.6443" height="11.6196"></span>
+          </a>
+          <a class="mode" href="thi-thu-tap-trung.html">
+            <span class="mode__art mode__art--trophy" aria-hidden="true">
+              <img src="assets/thi/trophy-handles.svg" alt="" style="left:12.41px;top:23.92px;width:87.17px;height:37.01px">
+              <img src="assets/thi/trophy-base.svg" alt="" style="left:34.2px;top:64.23px;width:43.6px;height:35.77px">
+              <img src="assets/thi/trophy-cup.svg" alt="" style="left:24.75px;top:12px;width:62.5px;height:57.77px">
+            </span>
+            <span class="mode__text">
+              <span class="tag tag--amber">Có xếp hạng</span>
+              <strong>Thi thử tập trung</strong>
+              <span class="mode__desc">Thi cùng giờ với bạn bè cả nước. Nhận điểm và thứ hạng qua email khi đợt thi kết thúc.</span>
+            </span>
+          </a>
+        </nav>
+
+        <ol class="how rise" style="--i:4" aria-label="Cách tham gia">
+          <li><b>1</b>Chọn đề thi</li>
+          <li><b>2</b>Điền tên và email</li>
+          <li><b>3</b>Nộp bài và xem lời giải</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Kho đề (the exams are listed in js/thi-online.js) ============ -->
+    <section class="online-list" id="kho-de">
+      <div class="container">
+        <div class="list-head" data-reveal>
+          <div class="heading"><h2>Đề thi trải nghiệm</h2></div>
+          <label class="search" for="exam-search">
+            <span class="icon20"><img src="assets/thi/search.svg" alt="" width="18.2923" height="18.2923"></span>
+            <input id="exam-search" type="search" placeholder="Tìm tên đề thi" aria-label="Tìm tên đề thi" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="toolbar" data-reveal>
+          <div class="tabs" role="group" aria-label="Quyền truy cập">
+            <span class="tabs__pill" aria-hidden="true"></span>
+            <button class="tabs__btn is-active" type="button" data-access="all" aria-pressed="true">Tất cả</button>
+            <button class="tabs__btn" type="button" data-access="guest" aria-pressed="false">Mở cho khách</button>
+            <button class="tabs__btn" type="button" data-access="account" aria-pressed="false">Cần tài khoản</button>
+          </div>
+          <p class="toolbar__count" role="status">19 đề thi</p>
+        </div>
+
+        <div>
+          <ul class="exams"></ul>
+          <noscript><p class="no-result">Bạn cần bật JavaScript để xem danh sách đề thi.</p></noscript>
+          <div class="notice" hidden>
+            <span class="notice__icon" aria-hidden="true"><img src="assets/thi/laptop.svg" alt="" width="100" height="81.6239"></span>
+            <div class="notice__text"><h3>Chưa có đề cần tài khoản</h3><p>Bạn có thể thử ngay các đề mở cho khách mà không cần đăng nhập.</p></div>
+            <button class="btn btn--filled btn--lg" type="button" data-show-guest>Xem đề mở cho khách <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+          <p class="no-result" hidden>Không tìm thấy đề thi phù hợp. Bạn thử tên khác nhé.</p>
+          <div class="exams-more" hidden><button class="btn btn--ghost btn--lg" type="button">Xem thêm 13 đề</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tư vấn miễn phí ============ -->
+    <section class="promo-section" aria-labelledby="promo-title">
+      <div class="container">
+        <div class="exam-banner promo" data-reveal>
+          <div class="exam-banner__text">
+            <h2 id="promo-title">Bạn cần ôn thêm phần nào?</h2>
+            <p>Thầy cô Empire sẽ xem bài thi và gợi ý lộ trình ôn tập miễn phí.</p>
+          </div>
+          <div class="promo__art" aria-hidden="true">
+            <img src="assets/thi/flight.svg" alt="" width="300" height="73.0159">
+            <div class="exam-banner__rocket"><img src="assets/thi/rocket-s.svg" alt="" width="33.9502" height="62.699"></div>
+          </div>
+          <div class="exam-banner__actions">
+            <button class="btn btn--ghost btn--lg" type="button" data-open="dlg-consult">Đăng ký tư vấn <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="hoi-dap">
+      <div class="container">
+        <div class="heading heading--center" data-reveal>
+          <span class="tag">Hỏi đáp</span>
+          <h2>Câu hỏi thường gặp</h2>
+        </div>
+
+        <div class="faq">
+          <div class="faq__item is-open" data-reveal style="--i:0">
+            <h3><button type="button" aria-expanded="true" aria-controls="faq-1">Thi thử VACT có mất phí không?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-1"><div><p>Cả hai chế độ đều miễn phí. Bạn có thể thi trải nghiệm ngay hoặc đăng ký một đợt thi tập trung.</p></div></div>
+          </div>
+          <div class="faq__item" data-reveal style="--i:1">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-2">Mình có cần tạo tài khoản không?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-2"><div><p>Bạn chỉ cần điền tên và email để làm đề mở cho khách. Với đợt thi tập trung, hãy điền thêm số điện thoại.</p></div></div>
+          </div>
+          <div class="faq__item" data-reveal style="--i:2">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-3">Khi nào mình biết điểm thi trải nghiệm?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-3"><div><p>Bạn nhận điểm và lời giải từng câu ngay khi nộp bài.</p></div></div>
+          </div>
+          <div class="faq__item" data-reveal style="--i:3">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-4">Nếu không nhận được email thì sao?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-4"><div><p>Hãy kiểm tra mục Thư rác và Quảng cáo. Nếu vẫn chưa thấy, bạn có thể nhắn cho Empire để được hỗ trợ.</p></div></div>
+          </div>
+          <div class="faq__item" data-reveal style="--i:4">
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-5">Tên nào sẽ hiện trên bảng xếp hạng?<i aria-hidden="true"></i></button></h3>
+            <div class="faq__panel" id="faq-5"><div><p>Chỉ biệt danh của bạn được hiển thị khi bạn đồng ý tham gia bảng xếp hạng lúc đăng ký.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <a class="brand" href="index.html" aria-label="VACT by Empire, về trang chủ">
+            <img class="brand__symbol" src="assets/brand/symbol-dark.svg" alt="">
+            <img class="brand__name" src="assets/brand/vact-dark.svg" alt="">
+            <img class="brand__by" src="assets/brand/by-empire-dark.svg" alt="">
+          </a>
+          <p>Hệ thống luyện thi Đánh giá năng lực ĐHQG-HCM (VACT) của Empire Team.</p>
+        </div>
+        <nav aria-labelledby="ft-1"><h3 id="ft-1">Về VACT</h3><a href="index.html#ve-vact">VACT là gì?</a><a href="index.html#cau-truc-de">Cấu trúc đề thi</a><a href="index.html#tinh-diem">Cách tính điểm IRT</a><a href="index.html#lich-thi">Lịch thi 2027</a></nav>
+        <nav aria-labelledby="ft-2"><h3 id="ft-2">Thi Online</h3><a href="index.html#thi-online">Thi thử miễn phí</a><a href="thi-trai-nghiem.html">Phòng luyện đề</a><a href="thi-thu-tap-trung.html#bang-xep-hang">Bảng xếp hạng</a><a href="index.html#khoa-hoc">Khoá học</a></nav>
+        <nav aria-labelledby="ft-3"><h3 id="ft-3">Hỗ trợ</h3><a href="index.html#hoi-dap">Câu hỏi thường gặp</a><a href="#">Hướng dẫn đăng ký</a><a href="#">Chính sách bảo mật</a><a href="#">Điều khoản sử dụng</a></nav>
+        <nav aria-labelledby="ft-4"><h3 id="ft-4">Liên hệ</h3><a href="#">Zalo: Empire Team</a><a href="#">Facebook: Empire Team</a></nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Empire Team. All rights reserved.</p>
+        <p>Kết quả thi chính thức do ĐHQG-HCM công bố.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Popups ============ -->
+  <dialog class="modal" id="dlg-exam" aria-labelledby="dlg-exam-title">
+    <div class="modal__icon" aria-hidden="true">
+      <img src="assets/thi/board-l.svg" alt="" width="54.0364" height="80.5384" style="left:11.94px;top:3.73px;rotate:-9deg">
+      <img src="assets/thi/board-pencil-l.svg" alt="" width="8.26036" height="57.4783" style="left:62.43px;top:22.65px;rotate:24deg">
+    </div>
+    <div class="modal__intro">
+      <h2 id="dlg-exam-title">Sẵn sàng làm bài?</h2>
+      <p>Điền tên và email để bắt đầu. Bạn không cần xác thực email.</p>
+    </div>
+    <form class="modal__form" data-form="exam" novalidate>
+      <input type="hidden" name="exam">
+      <div class="modal__fields">
+        <div class="field">
+          <label for="e-name">Họ và tên *</label>
+          <input id="e-name" name="name" type="text" autocomplete="name" required placeholder="Nhập họ và tên" aria-describedby="e-name-err">
+          <small class="field__err" id="e-name-err"></small>
+        </div>
+        <div class="field">
+          <label for="e-email">Email *</label>
+          <input id="e-email" name="email" type="email" autocomplete="email" required placeholder="Nhập địa chỉ email" aria-describedby="e-email-err">
+          <small class="field__err" id="e-email-err"></small>
+        </div>
+      </div>
+      <button class="btn btn--filled btn--lg btn--block" type="submit">Bắt đầu làm bài <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="form__status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <button class="modal__close" type="button" data-close aria-label="Đóng"><img src="assets/thi/close.svg" alt="" width="17.0905" height="17.0905"></button>
+  </dialog>
+
+  <dialog class="modal modal--consult" id="dlg-consult" aria-labelledby="dlg-consult-title">
+    <form class="form" data-form="consult" novalidate>
+      <div class="form__head">
+        <img class="form__deco" src="assets/consult/form-deco.svg" alt="" width="160" height="160">
+        <h2 id="dlg-consult-title">ĐĂNG KÝ TƯ VẤN MIỄN PHÍ</h2>
+        <span class="form__badge">Gọi lại trong 15 phút</span>
+        <p>Nhận lộ trình VACT phù hợp với bạn</p>
+      </div>
+      <div class="form__fields">
+        <div class="field">
+          <label for="c-name">Họ và tên *</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required placeholder="Nguyễn Minh Anh" aria-describedby="c-name-err">
+          <small class="field__err" id="c-name-err"></small>
+        </div>
+        <div class="field">
+          <label for="c-birthYear">Năm sinh</label>
+          <input id="c-birthYear" name="birthYear" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" placeholder="VD: 2009" aria-describedby="c-birthYear-err">
+          <small class="field__err" id="c-birthYear-err"></small>
+        </div>
+        <div class="field">
+          <label for="c-phone">Số điện thoại *</label>
+          <input id="c-phone" name="phone" type="tel" autocomplete="tel" required placeholder="0912 345 678" aria-describedby="c-phone-err">
+          <small class="field__err" id="c-phone-err"></small>
+        </div>
+      </div>
+      <button class="btn btn--filled btn--lg btn--block" type="submit">Gửi thông tin <span class="arrow" aria-hidden="true">→</span></button>
+      <p class="form__privacy"><span aria-hidden="true">🔒</span> <em>Thông tin được bảo mật, không spam</em></p>
+      <p class="form__status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <button class="modal__close" type="button" data-close aria-label="Đóng"><img src="assets/thi/close.svg" alt="" width="17.0905" height="17.0905"></button>
+  </dialog>
+
+  <script src="js/main.js"></script>
+  <script src="js/thi-online.js"></script>
+</body>
+</html>

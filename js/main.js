@@ -2,10 +2,13 @@
   'use strict';
 
   /**
-   * Where the two consultation forms (hero and #tu-van) are sent (POST, JSON: name, birthYear, phone).
-   * While this is empty nothing leaves the browser and the forms say so.
+   * Where each kind of form is sent (POST, JSON with the field names as keys).
+   * While an address is empty nothing leaves the browser and the form says so.
+   *   consult   "Đăng ký tư vấn" on every page: name, birthYear, phone
+   *   register  "Đăng ký thi tập trung": round, name, email, phone, nickname, showNickname
+   *   exam      "Vào thi trải nghiệm": exam, name, email. The reply is JSON with the `url` of the exam to go to.
    */
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINTS = { consult: '', register: '', exam: '' };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -66,39 +69,69 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
   $$('[data-reveal]').forEach((el) => reveal.observe(el));
 
-  /* ---------- Course tabs ---------- */
-  const tabs = $('.tabs');
-  const tabBtns = $$('.tabs__btn', tabs);
+  /* ---------- Segmented controls ----------
+     role="tablist": each button shows its own panel. Otherwise the buttons are a filter.
+     Both fire "segment" on the control, with the chosen button in event.detail. */
+  $$('.tabs').forEach((tabs) => {
+    const btns = $$('.tabs__btn', tabs);
+    const isTabList = tabs.getAttribute('role') === 'tablist';
 
-  const movePill = () => {
-    const active = $('.tabs__btn.is-active', tabs);
-    tabs.style.setProperty('--x', `${active.offsetLeft}px`);
-    tabs.style.setProperty('--w', `${active.offsetWidth}px`);
-  };
-  const selectTab = (btn) => {
-    tabBtns.forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', on);
-      b.tabIndex = on ? 0 : -1;
-      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    const movePill = () => {
+      const active = $('.tabs__btn.is-active', tabs);
+      tabs.style.setProperty('--x', `${active.offsetLeft}px`);
+      tabs.style.setProperty('--w', `${active.offsetWidth}px`);
+    };
+    const select = (btn) => {
+      btns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        if (!isTabList) { b.setAttribute('aria-pressed', on); return; }
+        b.setAttribute('aria-selected', on);
+        b.tabIndex = on ? 0 : -1;
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+      movePill();
+      tabs.dispatchEvent(new CustomEvent('segment', { detail: btn }));
+    };
+    btns.forEach((btn) => btn.addEventListener('click', () => select(btn)));
+    if (isTabList) {
+      tabs.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        const next = btns[(btns.indexOf(document.activeElement) + step + btns.length) % btns.length];
+        next.focus();
+        select(next);
+      });
+    }
+    movePill();
+    document.fonts?.ready.then(() => {
+      movePill();
+      requestAnimationFrame(() => tabs.classList.add('is-ready'));
     });
-    movePill();
+    addEventListener('resize', movePill);
+  });
+
+  /* ---------- Popups ----------
+     data-open="dialog-id" opens one; data-fill='{"field":"value"}' also fills its hidden fields. */
+  const openDialog = (dialog, fill = {}) => {
+    Object.entries(fill).forEach(([name, value]) => { $(`[name="${name}"]`, dialog).value = value; });
+    const status = $('.form__status', dialog);
+    if (status) status.hidden = true;
+    dialog.showModal();
   };
-  tabBtns.forEach((btn) => btn.addEventListener('click', () => selectTab(btn)));
-  tabs.addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    const next = tabBtns[(tabBtns.indexOf(document.activeElement) + step + tabBtns.length) % tabBtns.length];
-    next.focus();
-    selectTab(next);
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-open]');
+    if (opener) openDialog(document.getElementById(opener.dataset.open), JSON.parse(opener.dataset.fill || '{}'));
+    if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
   });
-  movePill();
-  document.fonts?.ready.then(() => {
-    movePill();
-    requestAnimationFrame(() => tabs.classList.add('is-ready'));
+  $$('dialog').forEach((dialog) => {
+    // Only a press that starts on the backdrop closes it, not a text selection that ends there
+    dialog.addEventListener('pointerdown', (e) => {
+      const box = dialog.getBoundingClientRect();
+      const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
+      if (e.target === dialog && !inside) dialog.close();
+    });
   });
-  addEventListener('resize', movePill);
 
   /* ---------- FAQ accordion (one open at a time) ---------- */
   const faqItems = $$('.faq__item');
@@ -113,15 +146,16 @@
     });
   });
 
-  /* ---------- Consultation forms ---------- */
+  /* ---------- Forms ---------- */
   const rules = {
     name: (v) => (v.length < 2 ? 'Vui lòng nhập họ và tên.' : ''),
     birthYear: (v) => (v && !/^(19[5-9]\d|20[01]\d)$/.test(v) ? 'Năm sinh chưa đúng, ví dụ: 2009.' : ''),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Email chưa đúng, ví dụ: ten@gmail.com.'),
     phone: (v) => (/^(0|\+?84)\d{9}$/.test(v.replace(/[\s.-]/g, '')) ? '' : 'Số điện thoại gồm 10 số, ví dụ: 0912 345 678.'),
   };
 
   const validate = (input) => {
-    const message = rules[input.name](input.value.trim());
+    const message = rules[input.name]?.(input.value.trim()) ?? '';
     const field = input.closest('.field');
     field.classList.toggle('is-invalid', Boolean(message));
     input.setAttribute('aria-invalid', Boolean(message));
@@ -129,7 +163,9 @@
     return !message;
   };
 
-  $$('[data-lead-form]').forEach((form) => {
+  $$('form[data-form]').forEach((form) => {
+    const kind = form.dataset.form;
+    const endpoint = FORM_ENDPOINTS[kind];
     const status = $('.form__status', form);
     const submit = $('button[type="submit"]', form);
 
@@ -139,7 +175,7 @@
       status.hidden = false;
     };
 
-    const inputs = $$('input', form);
+    const inputs = $$('.field input', form);
     inputs.forEach((input) => {
       input.addEventListener('blur', () => { if (input.value) validate(input); });
       input.addEventListener('input', () => {
@@ -158,20 +194,29 @@
         return;
       }
 
-      if (!FORM_ENDPOINT) {
+      if (!endpoint) {
         showStatus('Bản demo: form chưa kết nối máy chủ nên thông tin chưa được gửi đi.');
         return;
       }
 
       submit.disabled = true;
       try {
-        const res = await fetch(FORM_ENDPOINT, {
+        const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form))),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (kind === 'exam') {
+          location.assign((await res.json()).url);
+          return;
+        }
         form.reset();
+        if (form.dataset.success) {
+          form.closest('dialog').close();
+          openDialog(document.getElementById(form.dataset.success));
+          return;
+        }
         showStatus('Đã nhận thông tin! Chuyên viên Empire sẽ gọi lại cho bạn trong 15 phút.');
       } catch {
         showStatus('Chưa gửi được thông tin. Bạn vui lòng thử lại sau ít phút.', true);
