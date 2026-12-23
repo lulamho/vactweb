@@ -25,10 +25,11 @@
     </a>
 
     <nav class="nav" id="nav" aria-label="Menu chính">
-      <a class="nav__item is-active" href="#top" aria-current="true">Trang chủ</a>
-      <a class="nav__item" href="#ve-vact">Về Empire</a>
-      <a class="nav__item" href="#thi-online">Thi Online</a>
-      <a class="nav__item" href="#tin-tuc">Tin Tức</a>
+      <a class="nav__item is-active" href="#top" aria-current="page">Trang chủ</a>
+      <!-- These three get their own pages: put each page's address in href -->
+      <a class="nav__item" href="#">Về Empire</a>
+      <a class="nav__item" href="#">Thi Online</a>
+      <a class="nav__item" href="#">Tin Tức</a>
     </nav>
 
     <div class="header__actions">
@@ -43,7 +44,7 @@
   <main id="main">
 
     <!-- ============ Hero ============ -->
-    <section class="hero" id="top" data-spy>
+    <section class="hero" id="top">
       <div class="hero__scene" aria-hidden="true">
         <img class="hero__sky" src="assets/hero/sky.svg" alt="">
         <img class="hero__rays" src="assets/hero/rays.svg" alt="">
@@ -133,7 +134,7 @@
     </section>
 
     <!-- ============ VACT là gì ============ -->
-    <section class="section" id="ve-vact" data-spy>
+    <section class="section" id="ve-vact">
       <div class="container about">
         <div class="about__art" data-reveal="left">
           <div class="about__scene" role="img" aria-label="Minh họa trường đại học trên trang sách mở">
@@ -260,7 +261,7 @@
     </section>
 
     <!-- ============ Thi Online ============ -->
-    <section class="section section--peach-blue" id="thi-online" data-spy>
+    <section class="section section--peach-blue" id="thi-online">
       <div class="stage side-deco" aria-hidden="true">
         <img class="side-deco__lines" src="assets/online/deco.svg" alt="" width="590" height="220">
         <img class="side-deco__laptop float" src="assets/online/laptop.svg" alt="" width="138" height="112.641">
@@ -492,7 +493,7 @@
     </section>
 
     <!-- ============ Tin tức ============ -->
-    <section class="section" id="tin-tuc" data-spy>
+    <section class="section" id="tin-tuc">
       <div class="container">
         <div class="heading-row">
           <div class="heading heading--720" data-reveal>

@@ -37,27 +37,6 @@
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); }
   });
 
-  /* ---------- Highlight the menu item of the section on screen ---------- */
-  const navItems = $$('.nav__item');
-  const spied = $$('[data-spy]');
-  let currentId = 'top';
-
-  const updateNav = () => {
-    // The last tracked section whose top has passed the middle of the screen
-    const passed = spied.filter((el) => el.getBoundingClientRect().top <= innerHeight / 2);
-    const { id } = passed.pop() ?? spied[0];
-    if (id === currentId) return;
-    currentId = id;
-    navItems.forEach((item) => {
-      const active = item.hash === `#${id}`;
-      item.classList.toggle('is-active', active);
-      if (active) item.setAttribute('aria-current', 'true');
-      else item.removeAttribute('aria-current');
-    });
-  };
-  addEventListener('scroll', updateNav, { passive: true });
-  updateNav();
-
   /* ---------- Count-up numbers ---------- */
   const format = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
 
