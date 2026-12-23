@@ -178,7 +178,7 @@ main { overflow-x: clip; }
 .hero__sky { inset: 0; width: 100%; height: 100%; }
 .hero__rays { left: 2.78%; top: 300.51px; width: 94.44%; height: 408.69px; }
 .hero__cloud { left: 0; width: 100%; }
-.hero__cloud--back { top: 444.24px; height: 421.23px; }
+.hero__cloud--back { top: 532.24px; height: 421.23px; }
 .hero__cloud--front { top: 533.56px; height: calc(100% - 533.56px); }
 .hero__flight { position: absolute; left: 0; top: 496px; width: 266px; height: 218px; }
 .hero__path { position: absolute; left: 0; top: 83px; }
@@ -549,8 +549,8 @@ main { overflow-x: clip; }
 .float { animation: float 5s ease-in-out infinite; }
 .float--slow { animation-duration: 6.5s; animation-delay: -2s; }
 .hero__rays { animation: rays 7s ease-in-out infinite; }
-.hero__cloud--back { animation: bob 7s ease-in-out infinite alternate; }
-.hero__cloud--front { animation: bob 9s ease-in-out infinite alternate; }
+/* Both layers drift together so the back one keeps peeking out as designed */
+.hero__cloud { animation: bob 9s ease-in-out infinite alternate; }
 .eyebrow-pill__dot::before { animation: ping 2s ease-out infinite; }
 .about__plane { animation: glide 5s ease-in-out infinite; }
 .exam-deco__pencil { animation: scribble 3.2s ease-in-out infinite; transform-origin: 15% 90%; }
