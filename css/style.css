@@ -1,5 +1,5 @@
 /* ==========================================================================
-   V-ACT 2027 · Landing page
+   VACT 2027 · Landing page
    1. Tokens  2. Base  3. Shared pieces  4. Header  5. Sections
    6. Motion  7. Responsive  8. Reduced motion
    ========================================================================== */
@@ -137,12 +137,12 @@ main { overflow-x: clip; }
 .art { position: absolute; }
 
 /* ---------- 4. Header ---------- */
-/* Logo: three SVG parts placed as in Figma (184 x 36). The footer uses the -dark files. */
-.brand { display: block; position: relative; flex: none; width: 184px; height: 36px; }
+/* Logo: three SVG parts placed as in Figma (178 x 36). The footer uses the -dark files. */
+.brand { display: block; position: relative; flex: none; width: 178px; height: 36px; }
 .brand img { position: absolute; max-width: none; }
 .brand__symbol { left: .26px; top: .63px; width: 35.5px; height: 33px; }
-.brand__name { left: 42.65px; top: 7.44px; width: 76.73px; height: 20.82px; }
-.brand__by { left: 125.78px; top: 12.57px; width: 57.5px; height: 11.49px; }
+.brand__name { left: 42.65px; top: 7.44px; width: 70.22px; height: 20.82px; }
+.brand__by { left: 119.3px; top: 12.57px; width: 57.5px; height: 11.49px; }
 
 .header {
   position: fixed; z-index: 50; top: 16px; left: 50%; translate: -50% 0;
@@ -176,18 +176,19 @@ main { overflow-x: clip; }
 .hero__scene { position: absolute; inset: 0; pointer-events: none; }
 .hero__scene > img { position: absolute; }
 .hero__sky { inset: 0; width: 100%; height: 100%; }
-.hero__rays { left: 2.78%; top: 257.47px; width: 94.44%; height: 350.16px; }
+.hero__rays { left: 2.78%; top: 300.51px; width: 94.44%; height: 408.69px; }
 .hero__cloud { left: 0; width: 100%; }
-.hero__cloud--back { top: 380.61px; height: 360.9px; }
-.hero__cloud--front { top: 457.14px; height: calc(100% - 457.14px); }
-.hero__flight { position: absolute; left: 0; top: 202px; width: 266px; height: 218px; }
+.hero__cloud--back { top: 444.24px; height: 421.23px; }
+.hero__cloud--front { top: 533.56px; height: calc(100% - 533.56px); }
+.hero__flight { position: absolute; left: 0; top: 496px; width: 266px; height: 218px; }
 .hero__path { position: absolute; left: 0; top: 83px; }
 .hero__plane { position: absolute; left: 145px; top: 0; }
-.hero__cap { position: absolute; right: 46px; top: 221px; }
+.hero__cap { position: absolute; right: 46px; top: 515px; }
 
+.hero__row { display: flex; align-items: flex-start; gap: 24px; }
 .hero__copy {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px;
-  padding: 24px var(--gutter) 0; text-align: center;
+  position: relative; flex: 1 1 0; min-width: 0; padding-top: 24px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
 }
 .eyebrow-pill {
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px;
@@ -198,10 +199,10 @@ main { overflow-x: clip; }
 .eyebrow-pill__dot { position: relative; }
 .eyebrow-pill__dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #32b670; }
 .eyebrow-pill__dot img { position: relative; }
-.hero__title { font-size: 60px; line-height: 72px; font-weight: 600; letter-spacing: -.96px; color: var(--brand-deep); }
+.hero__title { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.28px; color: var(--brand-deep); }
 .hero__title em { font-style: normal; color: var(--brand-strong); }
 .hero__lead { width: min(600px, 100%); font-size: 16px; line-height: 24px; color: #2d4b62; }
-.hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 16px; }
 
 .preview {
   position: relative; width: min(1040px, 100% - 2 * var(--gutter)); aspect-ratio: 1040 / 504; margin: 48px auto 0;
@@ -441,7 +442,7 @@ main { overflow-x: clip; }
 }
 .form__head > :not(.form__deco) { position: relative; }
 .form__deco { position: absolute; left: 300px; top: -60px; }
-.form__head h3 { font-size: 24px; line-height: 32px; font-weight: 800; }
+.form__head :is(h2, h3) { font-size: 24px; line-height: 32px; font-weight: 800; }
 .form__badge {
   padding: 3px 15px; border: 1px solid #ffffff80; border-radius: 100px; background: #ffffff33;
   font-size: 16px; line-height: 19px; font-weight: 600; font-style: italic;
@@ -612,9 +613,15 @@ main { overflow-x: clip; }
   .side-deco__lines { -webkit-mask-image: linear-gradient(90deg, #000 75%, #0000); mask-image: linear-gradient(90deg, #000 75%, #0000); }
 }
 
+/* No room left beside the hero form for the cap */
 @media (max-width: 1360px) {
-  .hero__flight { scale: .75; transform-origin: 0 0; top: 130px; }
-  .hero__cap { scale: .75; right: 8px; top: 120px; }
+  .hero__cap { display: none; }
+}
+
+@media (max-width: 1139px) {
+  .hero__title { text-wrap: balance; }
+  .hero__title br { display: none; }
+  .hero__flight { top: 560px; }
 }
 
 @media (max-width: 1239px) {
@@ -628,9 +635,6 @@ main { overflow-x: clip; }
 @media (max-width: 1099px) {
   .exam-deco { display: none; }
   .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero__title { font-size: 48px; line-height: 58px; }
-  .hero__flight { scale: .55; }
-  .hero__cap { scale: .55; right: -20px; }
   .course__thumb { height: auto; aspect-ratio: 258 / 166; }
   .footer__cols { flex-wrap: wrap; }
   .footer__brand { flex: 1 0 100%; }
@@ -644,6 +648,14 @@ main { overflow-x: clip; }
   .about__art { flex: none; width: min(440px, 100%); align-self: center; }
   .about__copy, .irt__copy, .chart, .consult__copy { flex: none; }
   .form { align-self: center; }
+
+  /* Hero: centred copy with the form below it, decoration back up in the sky */
+  .hero__row { flex-direction: column; align-items: center; gap: 40px; }
+  .hero__copy { flex: none; align-items: center; text-align: center; }
+  .hero__cta { justify-content: center; }
+  .hero__flight { scale: .55; transform-origin: 0 0; top: 130px; }
+  .hero__path { filter: brightness(0) invert(1); }
+  .hero__cap { display: block; scale: .55; right: -20px; top: 120px; }
   .consult { padding-bottom: 120px; }
   .consult__copy .heading, .benefits { max-width: none; }
   .stats__row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
@@ -669,6 +681,11 @@ main { overflow-x: clip; }
   .nav__item.is-active { background: var(--brand-secondary); }
 }
 
+/* The centred hero title fits on its two designed lines again */
+@media (min-width: 660px) and (max-width: 899px) {
+  .hero__title br { display: inline; }
+}
+
 @media (max-width: 599px) {
   :root { --gutter: 20px; --section-y: 56px; }
   .heading h2, .cta h2 { font-size: 30px; line-height: 38px; text-wrap: balance; }
@@ -679,13 +696,12 @@ main { overflow-x: clip; }
 
   .header { padding: 9px 11px; }
   .header__login, .header .brand__by { display: none; }
-  .header .brand { width: 120px; }
+  .header .brand { width: 113px; }
 
   .hero { padding: 104px 0 56px; }
   /* Keep the clouds and rays in proportion instead of squeezing them */
   .hero__cloud, .hero__rays { left: 50%; width: 960px; max-width: none; margin-left: -480px; }
   .hero__title { font-size: 34px; line-height: 42px; letter-spacing: -.5px; }
-  .hero__title br { display: none; }
   .hero__flight { scale: .42; top: 78px; }
   .hero__cap { scale: .42; right: -44px; top: 50px; }
   .preview { margin-top: 40px; padding: 4px; border-radius: 20px; aspect-ratio: 4 / 3; }
@@ -702,7 +718,7 @@ main { overflow-x: clip; }
   .exam-banner h3 { font-size: 20px; line-height: 28px; }
   .tabs__btn { padding-inline: 13px; }
   .form__head { padding-inline: 14px; }
-  .form__head h3 { font-size: 20px; line-height: 28px; }
+  .form__head :is(h2, h3) { font-size: 20px; line-height: 28px; }
   .form__deco { left: auto; right: -50px; }
   .cta { padding: 32px 24px; border-radius: 28px; }
   .cta__actions { flex-direction: column; align-self: stretch; }

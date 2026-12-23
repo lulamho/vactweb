@@ -2,8 +2,8 @@
   'use strict';
 
   /**
-   * Where the consultation form is sent (POST, JSON: name, birthYear, phone).
-   * While this is empty nothing leaves the browser and the form says so.
+   * Where the two consultation forms (hero and #tu-van) are sent (POST, JSON: name, birthYear, phone).
+   * While this is empty nothing leaves the browser and the forms say so.
    */
   const FORM_ENDPOINT = '';
 
@@ -134,11 +134,7 @@
     });
   });
 
-  /* ---------- Consultation form ---------- */
-  const form = $('#consult-form');
-  const status = $('.form__status', form);
-  const submit = $('button[type="submit"]', form);
-
+  /* ---------- Consultation forms ---------- */
   const rules = {
     name: (v) => (v.length < 2 ? 'Vui lòng nhập họ và tên.' : ''),
     birthYear: (v) => (v && !/^(19[5-9]\d|20[01]\d)$/.test(v) ? 'Năm sinh chưa đúng, ví dụ: 2009.' : ''),
@@ -154,50 +150,55 @@
     return !message;
   };
 
-  const showStatus = (message, isError = false) => {
-    status.textContent = message;
-    status.classList.toggle('is-error', isError);
-    status.hidden = false;
-  };
+  $$('[data-lead-form]').forEach((form) => {
+    const status = $('.form__status', form);
+    const submit = $('button[type="submit"]', form);
 
-  const inputs = $$('input', form);
-  inputs.forEach((input) => {
-    input.addEventListener('blur', () => { if (input.value) validate(input); });
-    input.addEventListener('input', () => {
-      if (input.closest('.field').classList.contains('is-invalid')) validate(input);
-    });
-    input.addEventListener('animationend', () => input.closest('.field').classList.remove('is-shaking'));
-  });
+    const showStatus = (message, isError = false) => {
+      status.textContent = message;
+      status.classList.toggle('is-error', isError);
+      status.hidden = false;
+    };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.hidden = true;
-    const invalid = inputs.filter((input) => !validate(input));
-    if (invalid.length) {
-      invalid.forEach((input) => input.closest('.field').classList.add('is-shaking'));
-      invalid[0].focus();
-      return;
-    }
-
-    if (!FORM_ENDPOINT) {
-      showStatus('Bản demo: form chưa kết nối máy chủ nên thông tin chưa được gửi đi.');
-      return;
-    }
-
-    submit.disabled = true;
-    try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    const inputs = $$('input', form);
+    inputs.forEach((input) => {
+      input.addEventListener('blur', () => { if (input.value) validate(input); });
+      input.addEventListener('input', () => {
+        if (input.closest('.field').classList.contains('is-invalid')) validate(input);
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      form.reset();
-      showStatus('Đã nhận thông tin! Chuyên viên Empire sẽ gọi lại cho bạn trong 15 phút.');
-    } catch {
-      showStatus('Chưa gửi được thông tin. Bạn vui lòng thử lại sau ít phút.', true);
-    } finally {
-      submit.disabled = false;
-    }
+      input.addEventListener('animationend', () => input.closest('.field').classList.remove('is-shaking'));
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.hidden = true;
+      const invalid = inputs.filter((input) => !validate(input));
+      if (invalid.length) {
+        invalid.forEach((input) => input.closest('.field').classList.add('is-shaking'));
+        invalid[0].focus();
+        return;
+      }
+
+      if (!FORM_ENDPOINT) {
+        showStatus('Bản demo: form chưa kết nối máy chủ nên thông tin chưa được gửi đi.');
+        return;
+      }
+
+      submit.disabled = true;
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        form.reset();
+        showStatus('Đã nhận thông tin! Chuyên viên Empire sẽ gọi lại cho bạn trong 15 phút.');
+      } catch {
+        showStatus('Chưa gửi được thông tin. Bạn vui lòng thử lại sau ít phút.', true);
+      } finally {
+        submit.disabled = false;
+      }
+    });
   });
 })();

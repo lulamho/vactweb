@@ -1,56 +1,56 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="171" height="142" viewBox="0 0 171 142" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="M&#197;&#169; t&#225;&#187;&#145;t nghi&#225;&#187;&#135;p &#194;&#183; SVG" clip-path="url(#clip0_0_55)">
-<path id="crown" d="M31 36L118 68L103 103C87 112 29 97 18 65L31 36Z" fill="url(#paint0_linear_0_55)"/>
-<path id="board-edge" d="M3.00008 0L95.0001 2L160 67C162 70.3333 161.333 72.3333 158 73H69.0001L68.0001 72L1.00008 6C-0.866582 3.33333 -0.199915 1.33333 3.00008 0Z" fill="url(#paint1_linear_0_55)"/>
-<path id="mortarboard" d="M2.99995 0L95 2L160 67C160.667 68.0667 160 68.7333 158 69L69 68L1.99995 3C0.666618 1 0.999951 0 2.99995 0Z" fill="url(#paint2_linear_0_55)"/>
+<g id="M&#197;&#169; t&#225;&#187;&#145;t nghi&#225;&#187;&#135;p &#194;&#183; SVG" clip-path="url(#clip0_0_4)">
+<path id="crown" d="M31 36L118 68L103 103C87 112 29 97 18 65L31 36Z" fill="url(#paint0_linear_0_4)"/>
+<path id="board-edge" d="M3.00008 0L95.0001 2L160 67C162 70.3333 161.333 72.3333 158 73H69.0001L68.0001 72L1.00008 6C-0.866582 3.33333 -0.199915 1.33333 3.00008 0Z" fill="url(#paint1_linear_0_4)"/>
+<path id="mortarboard" d="M2.99995 0L95 2L160 67C160.667 68.0667 160 68.7333 158 69L69 68L1.99995 3C0.666618 1 0.999951 0 2.99995 0Z" fill="url(#paint2_linear_0_4)"/>
 <path id="rim" d="M3 0L95 2L128 35L94.5 3.3L3 0Z" fill="#61A8FF"/>
 <path id="button-shadow" d="M77 33C79 37.6667 84.6667 40.3333 94 41L88 35L77 33Z" fill="#0B3E9F"/>
 <path id="fastening" d="M81 33L94 40" stroke-width="4" stroke-linecap="round" stroke="#103E98"/>
-<path id="button-top" d="M76.5 31C78 28 87 30 89 34C91 38 85 39 81 37C77 35.6667 75.5 33.6667 76.5 31Z" fill="url(#paint3_linear_0_55)"/>
-<path id="gold-cord" d="M92 38C110 47 130 60 133 72C135 82 133 93 139 104" stroke-width="4.6" stroke-linecap="round" stroke="url(#paint4_linear_0_55)"/>
+<path id="button-top" d="M76.5 31C78 28 87 30 89 34C91 38 85 39 81 37C77 35.6667 75.5 33.6667 76.5 31Z" fill="url(#paint3_linear_0_4)"/>
+<path id="gold-cord" d="M92 38C110 47 130 60 133 72C135 82 133 93 139 104" stroke-width="4.6" stroke-linecap="round" stroke="url(#paint4_linear_0_4)"/>
 <path id="cord-highlight" d="M92 37C107 44 119 53 125 59" stroke-width="1.3" stroke-linecap="round" stroke="#FFEA49"/>
-<path id="tassel" d="M139 109L145 107C155 112 158 120 171 124C167.667 133.333 161.333 139.333 152 142C144 131 139 123 139 109Z" fill="url(#paint5_linear_0_55)"/>
+<path id="tassel" d="M139 109L145 107C155 112 158 120 171 124C167.667 133.333 161.333 139.333 152 142C144 131 139 123 139 109Z" fill="url(#paint5_linear_0_4)"/>
 <path id="thread" d="M144 111C151.333 120.333 159.333 126.333 168 129C158 128.333 150 122.333 144 111Z" fill="#FFEA39"/>
 <path id="thread-shadow" d="M141 111C147 123.667 154.333 131.667 163 135L160 137C150.667 129.667 144.333 121 141 111Z" fill="#FFB500"/>
-<path id="tassel-knot" d="M136 102C137.333 99.3333 139.333 98.6667 142 100C147 103 147 110 144 112C141.333 114 138.667 113.333 136 110C134 107.333 134 104.667 136 102Z" fill="url(#paint6_linear_0_55)"/>
+<path id="tassel-knot" d="M136 102C137.333 99.3333 139.333 98.6667 142 100C147 103 147 110 144 112C141.333 114 138.667 113.333 136 110C134 107.333 134 104.667 136 102Z" fill="url(#paint6_linear_0_4)"/>
 </g>
 <defs>
-<linearGradient id="paint0_linear_0_55" x1="24" y1="85" x2="72" y2="45" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_0_4" x1="24" y1="85" x2="72" y2="45" gradientUnits="userSpaceOnUse">
 <stop stop-color="#439CFF"/>
 <stop offset="0.35" stop-color="#1D69DF"/>
 <stop offset="0.82" stop-color="#0C3DAB"/>
 <stop offset="1" stop-color="#082B86"/>
 </linearGradient>
-<linearGradient id="paint1_linear_0_55" x1="9.00008" y1="7" x2="152" y2="82" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint1_linear_0_4" x1="9.00008" y1="7" x2="152" y2="82" gradientUnits="userSpaceOnUse">
 <stop stop-color="#164BB4"/>
 <stop offset="0.5" stop-color="#1552C8"/>
 <stop offset="1" stop-color="#072A87"/>
 </linearGradient>
-<linearGradient id="paint2_linear_0_55" x1="92.9999" y1="1" x2="68.9999" y2="71" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint2_linear_0_4" x1="92.9999" y1="1" x2="68.9999" y2="71" gradientUnits="userSpaceOnUse">
 <stop stop-color="#398FFF"/>
 <stop offset="0.36" stop-color="#2875EF"/>
 <stop offset="1" stop-color="#1043AA"/>
 </linearGradient>
-<linearGradient id="paint3_linear_0_55" x1="83" y1="30" x2="82" y2="38" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint3_linear_0_4" x1="83" y1="30" x2="82" y2="38" gradientUnits="userSpaceOnUse">
 <stop stop-color="#357EFA"/>
 <stop offset="1" stop-color="#0A388F"/>
 </linearGradient>
-<linearGradient id="paint4_linear_0_55" x1="124" y1="56" x2="120" y2="72" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint4_linear_0_4" x1="124" y1="56" x2="120" y2="72" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFEA38"/>
 <stop offset="0.5" stop-color="#FFBE02"/>
 <stop offset="1" stop-color="#F59C00"/>
 </linearGradient>
-<linearGradient id="paint5_linear_0_55" x1="158" y1="117" x2="145" y2="131" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint5_linear_0_4" x1="158" y1="117" x2="145" y2="131" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFF222"/>
 <stop offset="0.5" stop-color="#FFD300"/>
 <stop offset="1" stop-color="#FFAE00"/>
 </linearGradient>
-<linearGradient id="paint6_linear_0_55" x1="143" y1="102" x2="136" y2="110" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint6_linear_0_4" x1="143" y1="102" x2="136" y2="110" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFEA27"/>
 <stop offset="0.5" stop-color="#FFCA00"/>
 <stop offset="1" stop-color="#E88D00"/>
 </linearGradient>
-<clipPath id="clip0_0_55">
+<clipPath id="clip0_0_4">
 <rect width="171" height="142" fill="white"/>
 </clipPath>
 </defs>

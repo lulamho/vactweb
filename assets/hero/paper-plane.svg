@@ -1,30 +1,30 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="121" height="85" viewBox="0 0 121 85" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="M&#195;&#161;y bay gi&#225;&#186;&#165;y &#194;&#183; SVG" clip-path="url(#clip0_0_84)">
-<path id="silhouette" d="M0 47L121 0L74 84L52 72L36 85L29 59L0 47Z" fill="url(#paint0_linear_0_84)"/>
-<path id="far-wing" d="M0 47L121 0L29 59L0 47Z" fill="url(#paint1_linear_0_84)"/>
-<path id="fold-shadow" d="M36 85L44 66L57 69L36 85Z" fill="url(#paint2_linear_0_84)"/>
-<path id="near-wing" d="M44 67L121 0L74 84L44 67Z" fill="url(#paint3_linear_0_84)"/>
+<g id="M&#195;&#161;y bay gi&#225;&#186;&#165;y &#194;&#183; SVG" clip-path="url(#clip0_0_18)">
+<path id="silhouette" d="M0 47L121 0L74 84L52 72L36 85L29 59L0 47Z" fill="url(#paint0_linear_0_18)"/>
+<path id="far-wing" d="M0 47L121 0L29 59L0 47Z" fill="url(#paint1_linear_0_18)"/>
+<path id="fold-shadow" d="M36 85L44 66L57 69L36 85Z" fill="url(#paint2_linear_0_18)"/>
+<path id="near-wing" d="M44 67L121 0L74 84L44 67Z" fill="url(#paint3_linear_0_18)"/>
 <path id="fold-highlight" d="M29 59L121 0L30 60L29 59Z" fill="#FFEB40"/>
 </g>
 <defs>
-<linearGradient id="paint0_linear_0_84" x1="38" y1="70" x2="114" y2="7" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_0_18" x1="38" y1="70" x2="114" y2="7" gradientUnits="userSpaceOnUse">
 <stop stop-color="#F6A304"/>
 <stop offset="0.5" stop-color="#FFBD15"/>
 <stop offset="1" stop-color="#FFF035"/>
 </linearGradient>
-<linearGradient id="paint1_linear_0_84" x1="26" y1="30" x2="47" y2="60" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint1_linear_0_18" x1="26" y1="30" x2="47" y2="60" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFF940"/>
 <stop offset="1" stop-color="#FFEA08"/>
 </linearGradient>
-<linearGradient id="paint2_linear_0_84" x1="41" y1="68" x2="53" y2="72" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint2_linear_0_18" x1="41" y1="68" x2="53" y2="72" gradientUnits="userSpaceOnUse">
 <stop stop-color="#DE7803"/>
 <stop offset="1" stop-color="#FFB200"/>
 </linearGradient>
-<linearGradient id="paint3_linear_0_84" x1="70" y1="49" x2="86" y2="79" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint3_linear_0_18" x1="70" y1="49" x2="86" y2="79" gradientUnits="userSpaceOnUse">
 <stop stop-color="#FFF82C"/>
 <stop offset="1" stop-color="#FFE000"/>
 </linearGradient>
-<clipPath id="clip0_0_84">
+<clipPath id="clip0_0_18">
 <rect width="121" height="85" fill="white"/>
 </clipPath>
 </defs>
