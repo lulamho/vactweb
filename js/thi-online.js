@@ -1,4 +1,4 @@
-/* Thi Online pages: exam rounds, leaderboard search and the exam library. Load after main.js. */
+/* Thi thử tập trung: exam schedule and leaderboard search. Load after main.js. */
 (() => {
   'use strict';
 
@@ -15,9 +15,36 @@
   if (rounds) {
     const search = $('.search input', rounds);
     const count = $('.toolbar__count', rounds);
+
+    /* Registration deadlines. While developing, ?ngay=2026-10-09 shows the page as it is on that day. */
+    const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+    const preview = local && new URLSearchParams(location.search).get('ngay');
+    const today = preview ? new Date(`${preview}T00:00`) : new Date();
+    today.setHours(0, 0, 0, 0);
+    const SOON = 7; // days left when the badge turns amber
+
+    $$('.session', rounds).forEach((card, i) => {
+      const [year, month, day] = card.dataset.deadline.split('-');
+      const left = Math.round((new Date(year, month - 1, day) - today) / 864e5);
+      if (left < 0) { card.remove(); return; }
+      const badge = document.createElement('span');
+      badge.className = `tag ${left <= SOON ? 'tag--deadline' : ''}`;
+      badge.textContent = left ? `Còn ${left} ngày` : 'Hôm nay';
+      $('.session__deadline', card).append(`Đóng ${day}/${month}`, badge);
+      card.style.setProperty('--n', i);
+      card.hidden = false;
+    });
+    const hasOpen = Boolean($('.session', rounds));
+    $$('[data-if-open]', rounds).forEach((el) => { if ((el.dataset.ifOpen === 'yes') !== hasOpen) el.remove(); });
+    $$('[data-show-tab]', rounds).forEach((btn) => btn.addEventListener('click', () => {
+      const tab = document.getElementById(btn.dataset.showTab);
+      tab.click();
+      tab.focus();
+    }));
+
     const tabs = $$('.tabs__btn', rounds).map((btn) => {
       const panel = document.getElementById(btn.getAttribute('aria-controls'));
-      return { btn, cards: $$('.sitting', panel), notice: $('.notice', panel), noResult: $('.no-result', panel), found: 0 };
+      return { btn, cards: $$('.sitting, .session', panel), notice: $('.notice', panel), noResult: $('.no-result', panel), found: 0 };
     });
 
     const update = () => {
@@ -65,79 +92,5 @@
       people.forEach((person) => person.classList.toggle('is-dim', !matches($('strong', person).textContent, query)));
       noResult.hidden = found > 0;
     });
-  }
-
-  /* ---------- Kho đề ---------- */
-  const library = $('#kho-de');
-  if (library) {
-    /* number, questions, attempts, and `true` when the exam needs an account */
-    const EXAMS = [
-      ['01', 117, 1190], ['19', 120, 327], ['18', 120, 106], ['17', 120, 91], ['16', 120, 43], ['15', 120, 84],
-      ['14', 120, 14], ['13', 120, 13], ['12', 120, 2], ['11', 120, 16], ['10', 120, 17], ['09', 120, 18],
-      ['08', 120, 7], ['07', 120, 13], ['06', 120, 9], ['05', 120, 16], ['04', 120, 25], ['03', 120, 43],
-      ['02', 120, 134],
-    ].map(([no, questions, attempts, account = false]) => ({ name: `Đề VACT số ${no}`, questions, attempts, account }));
-    const MINUTES = 120;
-    const PAGE = 6;
-    const TILES = ['#e8f4ff', '#ebf9f5', '#f3eeff', '#fff3d9', '#ffefe9', '#e8f4ff'];
-
-    const search = $('.search input', library);
-    const list = $('.exams', library);
-    const count = $('.toolbar__count', library);
-    const more = $('.exams-more', library);
-    const notice = $('.notice', library);
-    const noResult = $('.no-result', library);
-    let access = 'all';
-    let shown = PAGE;
-
-    const card = (exam, i) => `
-      <li class="exam" style="--n:${i % PAGE};--tile:${TILES[i % PAGE]}">
-        <div class="exam__head">
-          <span class="exam__icon" aria-hidden="true">
-            <img src="assets/thi/board.svg" alt="" width="33.1587" height="49.4213" style="left:14.33px;top:9.29px;rotate:-9deg">
-            <img src="assets/thi/board-pencil.svg" alt="" width="5.06886" height="35.2708" style="left:45.31px;top:20.9px;rotate:24deg">
-          </span>
-          <div>
-            <h3>${exam.name}</h3>
-            <span class="tag tag--dot ${exam.account ? 'tag--amber' : 'tag--mint'}">${exam.account ? 'Cần tài khoản' : 'Mở cho khách'}</span>
-          </div>
-        </div>
-        <ul class="exam__facts">
-          <li><span class="icon18"><img src="assets/thi/clock.svg" alt="" width="16.4631" height="16.4631"></span>${MINUTES} phút</li>
-          <li><span class="icon18"><img src="assets/thi/questions.svg" alt="" width="13.0569" height="16.4631"></span>${exam.questions} câu</li>
-          <li><span class="icon18"><img src="assets/thi/people.svg" alt="" width="16.261" height="13.0088"></span>${exam.attempts.toLocaleString('vi-VN')} lượt thi</li>
-        </ul>
-        <button class="btn btn--filled btn--lg btn--block" type="button" data-open="dlg-exam" data-fill='{"exam":"${exam.name}"}' aria-label="Vào thi ngay, ${exam.name}">Vào thi ngay <span class="arrow" aria-hidden="true">→</span></button>
-      </li>`;
-
-    /* `from`: index of the first new card, so "Xem thêm" keeps the cards already on screen */
-    const render = (from = 0) => {
-      const query = plain(search.value);
-      const pool = EXAMS.filter((exam) => access === 'all' || exam.account === (access === 'account'));
-      const found = pool.filter((exam) => matches(exam.name, query));
-      const html = found.slice(from, shown).map((exam, i) => card(exam, from + i)).join('');
-      if (from) list.insertAdjacentHTML('beforeend', html);
-      else list.innerHTML = html;
-
-      const left = Math.max(found.length - shown, 0);
-      count.textContent = `${found.length} đề thi`;
-      more.hidden = !left;
-      $('button', more).textContent = `Xem thêm ${left} đề`;
-      list.hidden = !found.length;
-      notice.hidden = pool.length > 0;
-      noResult.hidden = !pool.length || found.length > 0;
-    };
-
-    $('button', more).addEventListener('click', () => {
-      const from = shown;
-      shown += PAGE;
-      render(from);
-      // The button moved down or went away: continue from the first new exam
-      $$('.exam .btn', list)[from].focus({ preventScroll: true });
-    });
-    search.addEventListener('input', () => { shown = PAGE; render(); });
-    $('.tabs', library).addEventListener('segment', (e) => { access = e.detail.dataset.access; shown = PAGE; render(); });
-    $('[data-show-guest]', library).addEventListener('click', () => $('[data-access="guest"]', library).click());
-    render();
   }
 })();

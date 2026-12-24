@@ -695,7 +695,7 @@ main { overflow-x: clip; }
   .feature { min-height: 0; }
 
   .header { padding: 9px 11px; }
-  .header__login, .header .brand__by { display: none; }
+  .header .brand__by { display: none; }
   .header .brand { width: 113px; }
 
   .hero { padding: 104px 0 56px; }

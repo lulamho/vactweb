@@ -34,7 +34,6 @@
     </nav>
 
     <div class="header__actions">
-      <a class="btn btn--ghost header__login" href="#">Đăng nhập</a>
       <a class="btn btn--filled" href="index.html#tu-van">Đăng ký</a>
       <button class="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav">
         <span></span><span></span>
@@ -44,7 +43,7 @@
 
   <main id="main">
 
-    <!-- ============ Chọn chế độ thi ============ -->
+    <!-- ============ Giới thiệu ============ -->
     <section class="online-hero" id="top">
       <div class="online-hero__scene" aria-hidden="true">
         <img class="online-hero__sky" src="assets/hero/sky.svg" alt="">
@@ -62,34 +61,21 @@
         <div class="online-hero__title">
           <p class="eyebrow-pill eyebrow-pill--slim rise" style="--i:0"><span class="eyebrow-pill__dot" aria-hidden="true"></span>Miễn phí 100%&nbsp;&nbsp; · &nbsp;&nbsp;Không cần tạo tài khoản</p>
           <h1 class="rise" style="--i:1">Thi thử <em>VACT</em> online</h1>
-          <p class="rise" style="--i:2">Bạn muốn biết điểm ngay hay thi cùng giờ với cả nước?</p>
+          <p class="rise" style="--i:2">Chọn đợt thi phù hợp và cùng thử sức với các bạn trên cả nước.</p>
         </div>
 
-        <nav class="modes rise" style="--i:3" aria-label="Chế độ thi">
-          <a class="mode" href="thi-trai-nghiem.html">
-            <span class="mode__art mode__art--rocket" aria-hidden="true">
-              <span class="mode__rocket"><img src="assets/thi/rocket.svg" alt="" width="44.4019" height="82"></span>
-            </span>
-            <span class="mode__text">
-              <span class="tag tag--mint">Có điểm ngay</span>
-              <strong>Thi trải nghiệm</strong>
-              <span class="mode__desc">Làm bài bất cứ lúc nào. Xem điểm và lời giải từng câu ngay khi nộp bài.</span>
-            </span>
-          </a>
-          <a class="mode is-current" aria-current="page" href="thi-thu-tap-trung.html">
-            <span class="mode__art mode__art--trophy" aria-hidden="true">
-              <img src="assets/thi/trophy-handles.svg" alt="" style="left:12.41px;top:23.92px;width:87.17px;height:37.01px">
-              <img src="assets/thi/trophy-base.svg" alt="" style="left:34.2px;top:64.23px;width:43.6px;height:35.77px">
-              <img src="assets/thi/trophy-cup.svg" alt="" style="left:24.75px;top:12px;width:62.5px;height:57.77px">
-            </span>
-            <span class="mode__text">
-              <span class="tag tag--amber">Có xếp hạng</span>
-              <strong>Thi thử tập trung</strong>
-              <span class="mode__desc">Thi cùng giờ với bạn bè cả nước. Nhận điểm và thứ hạng qua email khi đợt thi kết thúc.</span>
-            </span>
-            <span class="mode__check" aria-hidden="true"><img src="assets/thi/check.svg" alt="" width="16.6443" height="11.6196"></span>
-          </a>
-        </nav>
+        <div class="mode rise" style="--i:3">
+          <div class="mode__art" aria-hidden="true">
+            <img src="assets/thi/trophy-handles.svg" alt="" style="left:12.41px;top:23.92px;width:87.17px;height:37.01px">
+            <img src="assets/thi/trophy-base.svg" alt="" style="left:34.2px;top:64.23px;width:43.6px;height:35.77px">
+            <img src="assets/thi/trophy-cup.svg" alt="" style="left:24.75px;top:12px;width:62.5px;height:57.77px">
+          </div>
+          <div class="mode__text">
+            <span class="tag tag--amber">Có xếp hạng</span>
+            <h2>Thi thử tập trung</h2>
+            <p>Thi cùng giờ với bạn bè cả nước. Nhận điểm và thứ hạng qua email khi đợt thi kết thúc.</p>
+          </div>
+        </div>
 
         <ol class="how rise" style="--i:4" aria-label="Cách tham gia">
           <li><b>1</b>Chọn đợt thi</li>
@@ -100,8 +86,10 @@
     </section>
 
     <!-- ============ Lịch thi ============
-         Status tabs, counts and search all follow the cards in the three lists below.
-         To add a sitting, copy the sample card in its list out of the comment. The notice hides by itself. -->
+         Status tabs, counts and search follow the cards in the three lists below.
+         To open a sitting, copy a card in the first list and set data-deadline to the last day of registration
+         (year-month-day). "Đóng 12/10" and "Còn 3 ngày" are worked out from it, and the card leaves the list
+         the day after. With no sitting open, the notice shows instead. -->
     <section class="online-list" id="lich-thi">
       <div class="container">
         <div class="list-head" data-reveal>
@@ -124,22 +112,78 @@
 
         <div data-reveal>
           <div class="tab-panel" id="panel-open" role="tabpanel" aria-labelledby="tab-open">
-            <ul class="sittings">
-              <!-- Sample (not an official date):
-              <li class="sitting sitting--tall">
-                <div class="sitting__head">
-                  <span class="sitting__icon" aria-hidden="true"><img src="assets/thi/sessions.svg" alt=""></span>
-                  <div><span class="tag tag--dot tag--mint">Đang mở</span><h3>Thi thử VACT lần 4</h3></div>
+            <ul class="sessions">
+              <li class="session" data-deadline="2026-10-12" hidden>
+                <div class="session__art" aria-hidden="true">
+                  <img class="session__bg" src="assets/thi/session-bg.svg" alt="">
+                  <div class="session__icon">
+                    <img src="assets/thi/session-board.svg" alt="" width="63.8613" height="95.1817" style="left:14.12px;top:4.41px;rotate:-9deg">
+                    <img class="session__pencil" src="assets/thi/session-pencil.svg" alt="" width="9.76224" height="67.9289" style="left:73.78px;top:26.77px;rotate:24deg">
+                  </div>
                 </div>
-                <p class="sitting__time">Giờ thi&nbsp; • &nbsp;08:00, 10/01/2027</p>
-                <button class="btn btn--filled btn--lg" type="button" data-open="dlg-register" data-fill='{"round":"Thi thử VACT lần 4"}'>Đăng ký thi <span class="arrow" aria-hidden="true">→</span></button>
+                <div class="session__info">
+                  <p class="session__tags"><span class="tag tag--dot tag--mint">Đang mở</span><span class="tag">VACT</span></p>
+                  <h3>Thi thử VACT&nbsp;2027&nbsp;· Đợt&nbsp;1&nbsp;tháng&nbsp;10</h3>
+                  <ul class="session__facts">
+                    <li><span class="icon18"><img src="assets/thi/clock.svg" alt="" width="16.4631" height="16.4631"></span>150 phút</li>
+                    <li><span class="icon18"><img src="assets/thi/questions.svg" alt="" width="13.0569" height="16.4631"></span>120 câu</li>
+                    <li><span class="icon18"><img src="assets/thi/people.svg" alt="" width="16.261" height="13.0088"></span>6.130 thí sinh</li>
+                  </ul>
+                </div>
+                <div class="session__action">
+                  <p class="session__deadline"></p>
+                  <button class="btn btn--filled btn--lg btn--block" type="button" data-open="dlg-register" data-fill='{"round":"Thi thử VACT 2027 · Đợt 1 tháng 10"}' aria-label="Đăng ký thi, Thi thử VACT 2027 · Đợt 1 tháng 10">Đăng ký thi <span class="arrow" aria-hidden="true">→</span></button>
+                </div>
               </li>
-              -->
+              <li class="session" data-deadline="2026-10-19" hidden>
+                <div class="session__art" aria-hidden="true">
+                  <img class="session__bg" src="assets/thi/session-bg.svg" alt="">
+                  <div class="session__icon">
+                    <img src="assets/thi/session-board.svg" alt="" width="63.8613" height="95.1817" style="left:14.12px;top:4.41px;rotate:-9deg">
+                    <img class="session__pencil" src="assets/thi/session-pencil.svg" alt="" width="9.76224" height="67.9289" style="left:73.78px;top:26.77px;rotate:24deg">
+                  </div>
+                </div>
+                <div class="session__info">
+                  <p class="session__tags"><span class="tag tag--dot tag--mint">Đang mở</span><span class="tag">VACT</span></p>
+                  <h3>Thi thử VACT&nbsp;2027&nbsp;· Đợt&nbsp;2&nbsp;tháng&nbsp;10</h3>
+                  <ul class="session__facts">
+                    <li><span class="icon18"><img src="assets/thi/clock.svg" alt="" width="16.4631" height="16.4631"></span>150 phút</li>
+                    <li><span class="icon18"><img src="assets/thi/questions.svg" alt="" width="13.0569" height="16.4631"></span>120 câu</li>
+                    <li><span class="icon18"><img src="assets/thi/people.svg" alt="" width="16.261" height="13.0088"></span>3.240 thí sinh</li>
+                  </ul>
+                </div>
+                <div class="session__action">
+                  <p class="session__deadline"></p>
+                  <button class="btn btn--filled btn--lg btn--block" type="button" data-open="dlg-register" data-fill='{"round":"Thi thử VACT 2027 · Đợt 2 tháng 10"}' aria-label="Đăng ký thi, Thi thử VACT 2027 · Đợt 2 tháng 10">Đăng ký thi <span class="arrow" aria-hidden="true">→</span></button>
+                </div>
+              </li>
+              <li class="session" data-deadline="2026-11-02" hidden>
+                <div class="session__art" aria-hidden="true">
+                  <img class="session__bg" src="assets/thi/session-bg.svg" alt="">
+                  <div class="session__icon">
+                    <img src="assets/thi/session-board.svg" alt="" width="63.8613" height="95.1817" style="left:14.12px;top:4.41px;rotate:-9deg">
+                    <img class="session__pencil" src="assets/thi/session-pencil.svg" alt="" width="9.76224" height="67.9289" style="left:73.78px;top:26.77px;rotate:24deg">
+                  </div>
+                </div>
+                <div class="session__info">
+                  <p class="session__tags"><span class="tag tag--dot tag--mint">Đang mở</span><span class="tag">VACT</span></p>
+                  <h3>Thi thử VACT&nbsp;2027&nbsp;· Đợt&nbsp;1&nbsp;tháng&nbsp;11</h3>
+                  <ul class="session__facts">
+                    <li><span class="icon18"><img src="assets/thi/clock.svg" alt="" width="16.4631" height="16.4631"></span>150 phút</li>
+                    <li><span class="icon18"><img src="assets/thi/questions.svg" alt="" width="13.0569" height="16.4631"></span>120 câu</li>
+                    <li><span class="icon18"><img src="assets/thi/people.svg" alt="" width="16.261" height="13.0088"></span>2.105 thí sinh</li>
+                  </ul>
+                </div>
+                <div class="session__action">
+                  <p class="session__deadline"></p>
+                  <button class="btn btn--filled btn--lg btn--block" type="button" data-open="dlg-register" data-fill='{"round":"Thi thử VACT 2027 · Đợt 1 tháng 11"}' aria-label="Đăng ký thi, Thi thử VACT 2027 · Đợt 1 tháng 11">Đăng ký thi <span class="arrow" aria-hidden="true">→</span></button>
+                </div>
+              </li>
             </ul>
             <div class="notice">
               <span class="notice__icon" aria-hidden="true"><img class="notice__bell" src="assets/thi/bell.svg" alt="" width="84.5202" height="100"></span>
-              <div class="notice__text"><h3>Chưa có đợt thi nào đang mở</h3><p>Trong lúc chờ đợt tiếp theo, bạn có thể luyện ngay với 19 đề VACT.</p></div>
-              <a class="btn btn--filled btn--lg" href="thi-trai-nghiem.html">Thi trải nghiệm <span class="arrow" aria-hidden="true">→</span></a>
+              <div class="notice__text"><h3>Chưa có đợt thi nào đang mở</h3><p>Trong lúc chờ đợt tiếp theo, bạn có thể xem kết quả của đợt thi gần nhất.</p></div>
+              <a class="btn btn--filled btn--lg" href="#bang-xep-hang">Xem xếp hạng <span class="arrow" aria-hidden="true">→</span></a>
             </div>
             <p class="no-result" hidden>Không tìm thấy đợt thi phù hợp. Bạn thử tên khác nhé.</p>
           </div>
@@ -157,10 +201,16 @@
               </li>
               -->
             </ul>
-            <div class="notice">
+            <!-- One of these two stays, depending on whether a sitting is open -->
+            <div class="notice" data-if-open="yes">
               <span class="notice__icon" aria-hidden="true"><img class="notice__bell" src="assets/thi/bell.svg" alt="" width="84.5202" height="100"></span>
-              <div class="notice__text"><h3>Chưa có lịch thi mới</h3><p>Bạn có thể xem các đợt thi trước hoặc làm đề trải nghiệm ngay hôm nay.</p></div>
-              <a class="btn btn--filled btn--lg" href="thi-trai-nghiem.html">Thi trải nghiệm <span class="arrow" aria-hidden="true">→</span></a>
+              <div class="notice__text"><h3>Chưa có lịch thi mới</h3><p>Bạn có thể đăng ký một trong các đợt thi đang mở.</p></div>
+              <button class="btn btn--filled btn--lg" type="button" data-show-tab="tab-open">Xem đợt đang mở <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <div class="notice" data-if-open="no">
+              <span class="notice__icon" aria-hidden="true"><img class="notice__bell" src="assets/thi/bell.svg" alt="" width="84.5202" height="100"></span>
+              <div class="notice__text"><h3>Chưa có lịch thi mới</h3><p>Trong lúc chờ, bạn có thể xem kết quả của đợt thi gần nhất.</p></div>
+              <a class="btn btn--filled btn--lg" href="#bang-xep-hang">Xem xếp hạng <span class="arrow" aria-hidden="true">→</span></a>
             </div>
             <p class="no-result" hidden>Không tìm thấy đợt thi phù hợp. Bạn thử tên khác nhé.</p>
           </div>
@@ -258,7 +308,7 @@
 
         <div class="board__foot" data-reveal>
           <p>Xem thứ hạng chính thức trong email kết quả. Nếu bằng điểm, bạn nộp bài sớm hơn sẽ đứng trên.</p>
-          <a class="btn btn--filled btn--lg" href="thi-trai-nghiem.html">Thi trải nghiệm <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--filled btn--lg" href="#lich-thi">Xem lịch thi <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -293,11 +343,11 @@
         <div class="faq">
           <div class="faq__item is-open" data-reveal style="--i:0">
             <h3><button type="button" aria-expanded="true" aria-controls="faq-1">Thi thử VACT có mất phí không?<i aria-hidden="true"></i></button></h3>
-            <div class="faq__panel" id="faq-1"><div><p>Cả hai chế độ đều miễn phí. Bạn có thể thi trải nghiệm ngay hoặc đăng ký một đợt thi tập trung.</p></div></div>
+            <div class="faq__panel" id="faq-1"><div><p>Thi thử VACT hoàn toàn miễn phí. Chọn đợt thi và đăng ký để nhận link làm bài qua email.</p></div></div>
           </div>
           <div class="faq__item" data-reveal style="--i:1">
             <h3><button type="button" aria-expanded="false" aria-controls="faq-2">Mình có cần tạo tài khoản không?<i aria-hidden="true"></i></button></h3>
-            <div class="faq__panel" id="faq-2"><div><p>Bạn chỉ cần điền tên và email để làm đề mở cho khách. Với đợt thi tập trung, hãy điền thêm số điện thoại.</p></div></div>
+            <div class="faq__panel" id="faq-2"><div><p>Không cần. Bạn chỉ điền họ tên, email và số điện thoại khi đăng ký đợt thi.</p></div></div>
           </div>
           <div class="faq__item" data-reveal style="--i:2">
             <h3><button type="button" aria-expanded="false" aria-controls="faq-3">Khi nào mình nhận được link thi?<i aria-hidden="true"></i></button></h3>
@@ -329,7 +379,7 @@
           <p>Hệ thống luyện thi Đánh giá năng lực ĐHQG-HCM (VACT) của Empire Team.</p>
         </div>
         <nav aria-labelledby="ft-1"><h3 id="ft-1">Về VACT</h3><a href="index.html#ve-vact">VACT là gì?</a><a href="index.html#cau-truc-de">Cấu trúc đề thi</a><a href="index.html#tinh-diem">Cách tính điểm IRT</a><a href="index.html#lich-thi">Lịch thi 2027</a></nav>
-        <nav aria-labelledby="ft-2"><h3 id="ft-2">Thi Online</h3><a href="index.html#thi-online">Thi thử miễn phí</a><a href="thi-trai-nghiem.html">Phòng luyện đề</a><a href="thi-thu-tap-trung.html#bang-xep-hang">Bảng xếp hạng</a><a href="index.html#khoa-hoc">Khoá học</a></nav>
+        <nav aria-labelledby="ft-2"><h3 id="ft-2">Thi Online</h3><a href="index.html#thi-online">Thi thử miễn phí</a><a href="thi-thu-tap-trung.html#lich-thi">Phòng luyện đề</a><a href="thi-thu-tap-trung.html#bang-xep-hang">Bảng xếp hạng</a><a href="index.html#khoa-hoc">Khoá học</a></nav>
         <nav aria-labelledby="ft-3"><h3 id="ft-3">Hỗ trợ</h3><a href="index.html#hoi-dap">Câu hỏi thường gặp</a><a href="#">Hướng dẫn đăng ký</a><a href="#">Chính sách bảo mật</a><a href="#">Điều khoản sử dụng</a></nav>
         <nav aria-labelledby="ft-4"><h3 id="ft-4">Liên hệ</h3><a href="#">Zalo: Empire Team</a><a href="#">Facebook: Empire Team</a></nav>
       </div>

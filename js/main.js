@@ -6,9 +6,8 @@
    * While an address is empty nothing leaves the browser and the form says so.
    *   consult   "Đăng ký tư vấn" on every page: name, birthYear, phone
    *   register  "Đăng ký thi tập trung": round, name, email, phone, nickname, showNickname
-   *   exam      "Vào thi trải nghiệm": exam, name, email. The reply is JSON with the `url` of the exam to go to.
    */
-  const FORM_ENDPOINTS = { consult: '', register: '', exam: '' };
+  const FORM_ENDPOINTS = { consult: '', register: '' };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -69,12 +68,9 @@
   }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
   $$('[data-reveal]').forEach((el) => reveal.observe(el));
 
-  /* ---------- Segmented controls ----------
-     role="tablist": each button shows its own panel. Otherwise the buttons are a filter.
-     Both fire "segment" on the control, with the chosen button in event.detail. */
+  /* ---------- Tabs: each button shows its own panel, then "segment" fires on the control ---------- */
   $$('.tabs').forEach((tabs) => {
     const btns = $$('.tabs__btn', tabs);
-    const isTabList = tabs.getAttribute('role') === 'tablist';
 
     const movePill = () => {
       const active = $('.tabs__btn.is-active', tabs);
@@ -85,24 +81,21 @@
       btns.forEach((b) => {
         const on = b === btn;
         b.classList.toggle('is-active', on);
-        if (!isTabList) { b.setAttribute('aria-pressed', on); return; }
         b.setAttribute('aria-selected', on);
         b.tabIndex = on ? 0 : -1;
         document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
       });
       movePill();
-      tabs.dispatchEvent(new CustomEvent('segment', { detail: btn }));
+      tabs.dispatchEvent(new Event('segment'));
     };
     btns.forEach((btn) => btn.addEventListener('click', () => select(btn)));
-    if (isTabList) {
-      tabs.addEventListener('keydown', (e) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (!step) return;
-        const next = btns[(btns.indexOf(document.activeElement) + step + btns.length) % btns.length];
-        next.focus();
-        select(next);
-      });
-    }
+    tabs.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = btns[(btns.indexOf(document.activeElement) + step + btns.length) % btns.length];
+      next.focus();
+      select(next);
+    });
     movePill();
     document.fonts?.ready.then(() => {
       movePill();
@@ -164,8 +157,7 @@
   };
 
   $$('form[data-form]').forEach((form) => {
-    const kind = form.dataset.form;
-    const endpoint = FORM_ENDPOINTS[kind];
+    const endpoint = FORM_ENDPOINTS[form.dataset.form];
     const status = $('.form__status', form);
     const submit = $('button[type="submit"]', form);
 
@@ -207,10 +199,6 @@
           body: JSON.stringify(Object.fromEntries(new FormData(form))),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        if (kind === 'exam') {
-          location.assign((await res.json()).url);
-          return;
-        }
         form.reset();
         if (form.dataset.success) {
           form.closest('dialog').close();
